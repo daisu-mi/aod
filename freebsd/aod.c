@@ -28,6 +28,11 @@
 #include <sys/param.h>
 #include <sys/systm.h>
 #include <sys/kernel.h>
+#include <sys/lock.h>
+#include <sys/malloc.h>
+#include <sys/mutex.h>
+#include <sys/queue.h>
+#include <sys/time.h>
 #include <sys/epoch.h>
 #include <sys/jail.h>
 #include <sys/module.h>
@@ -171,6 +176,81 @@ VNET_DEFINE_STATIC(pfil_hook_t, aod_in_hook);
 VNET_DEFINE_STATIC(pfil_hook_t, aod_out6_hook);
 VNET_DEFINE_STATIC(pfil_hook_t, aod_in6_hook);
 VNET_DEFINE_STATIC(int, aod_saved_ts_per_conn) = -1;	/* -1: not touched */
+
+/*
+ * Optional: shaped initial sequence numbers (net.inet.tcp.emu_isn).
+ *
+ * Nmap computes two values from the sequence numbers of six SYN|ACKs sent
+ * 100 ms apart: ISR, from the mean rate of increase, and SP, from the
+ * standard deviation of that rate.  A database entry accepts a range of
+ * each.  FreeBSD's numbers are random, so a scan now and then falls outside
+ * the range and Nmap has to try again.  With this option the SYN|ACK of an
+ * accepted connection gets
+ *
+ *	base(peer address) + rate * t + amplitude * sin(2 pi (t + phase) / 0.5 s)
+ *
+ * where t is the uptime, and base and phase come from a keyed hash of the
+ * peer's address.  The number depends on the peer and on the clock only,
+ * not on how many connections came before, so other connections arriving
+ * between the probes of a scan do not disturb it.  Five steps taken 100 ms
+ * apart sample one whole period of the wave: their mean is the rate and
+ * their spread is the same at every phase.  ISR and SP then fall inside the
+ * ranges of the entries the personalities aim at.
+ *
+ * Nmap also wants the greatest common divisor of the steps to be at most
+ * 6.  The last number and step given to a peer are remembered, and a new
+ * number is moved up by a few counts until its step shares no larger
+ * divisor with the previous one.
+ *
+ * The price: these numbers are predictable to anyone who has seen one of
+ * them.  The option is off by default and is meant for demonstration.
+ *
+ * The stack keeps its own numbers.  The difference is remembered per
+ * connection and applied to every segment: sequence numbers on the way
+ * out, acknowledgment numbers and SACK blocks on the way in.
+ */
+#define	AOD_ISN_HASH	256
+#define	AOD_ISN_MAX	4096			/* connections remembered */
+#define	AOD_ISN_IDLE	(300 * SBT_1S)		/* forget after this */
+#define	AOD_ISN_RATE	10600			/* per microsecond: about 2^33.3 / s */
+#define	AOD_ISN_PERIOD	500000			/* of the wave, microseconds */
+#define	AOD_ISN_AMP	713000000		/* of the wave */
+
+struct aod_conn {
+	LIST_ENTRY(aod_conn) link;
+	struct in6_addr	laddr, faddr;	/* IPv4 in the last 32 bits */
+	uint16_t	lport, fport;	/* network byte order */
+	uint32_t	delta;		/* shaped minus the stack's number */
+	sbintime_t	last;
+};
+LIST_HEAD(aod_connhead, aod_conn);
+
+/*
+ * What is remembered per peer for the divisor rule.  The table is indexed
+ * by a hash of the peer's address; a second peer with the same hash takes
+ * the slot over.
+ */
+#define	AOD_ISN_SRCS	1024
+struct aod_isnsrc {
+	struct in6_addr	faddr;
+	uint32_t	cur;		/* last number given out */
+	uint32_t	prev;		/* last step */
+	int		used;
+};
+static MALLOC_DEFINE(M_AODISN, "aod_isn", "aod shaped sequence numbers");
+
+VNET_DEFINE_STATIC(int, aod_isn);		/* the option */
+VNET_DEFINE_STATIC(struct mtx, aod_isn_mtx);
+VNET_DEFINE_STATIC(struct aod_connhead *, aod_isn_tbl);
+VNET_DEFINE_STATIC(int, aod_isn_n);		/* entries in the table */
+VNET_DEFINE_STATIC(struct aod_isnsrc *, aod_isn_src);	/* per peer, see below */
+VNET_DEFINE_STATIC(uint32_t, aod_isn_key[2]);	/* for base and phase */
+#define	V_aod_isn		VNET(aod_isn)
+#define	V_aod_isn_mtx		VNET(aod_isn_mtx)
+#define	V_aod_isn_tbl		VNET(aod_isn_tbl)
+#define	V_aod_isn_n		VNET(aod_isn_n)
+#define	V_aod_isn_src		VNET(aod_isn_src)
+#define	V_aod_isn_key		VNET(aod_isn_key)
 #define	V_aod_kind		VNET(aod_kind)
 #define	V_aod_lock		VNET(aod_lock)
 #define	V_aod_ipid		VNET(aod_ipid)
@@ -242,6 +322,29 @@ SYSCTL_PROC(_net_inet_tcp, OID_AUTO, emu_kind,
     "Emulate another kind of tcp stacks (0 off, 1 FreeBSD, 2 NetBSD, "
     "3 Windows, 4 Windows 2000, 5 Cisco, 6 Linux (nmap database), "
     "7 Linux (as measured), 8 Windows 11)");
+static int
+aod_sysctl_isn(SYSCTL_HANDLER_ARGS)
+{
+	int error, new;
+
+	new = V_aod_isn;
+	error = sysctl_handle_int(oidp, &new, 0, req);
+	if (error != 0 || req->newptr == NULL)
+		return (error);
+	if (new != 0 && new != 1)
+		return (EINVAL);
+	if (V_aod_lock && jailed(req->td->td_ucred))
+		return (EPERM);
+	V_aod_isn = new;
+	return (0);
+}
+
+SYSCTL_PROC(_net_inet_tcp, OID_AUTO, emu_isn,
+    CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_MPSAFE | CTLFLAG_VNET, NULL, 0,
+    aod_sysctl_isn, "I",
+    "Shape the initial sequence numbers of accepted connections so that "
+    "Nmap's ISR and SP always fall inside the range of the imitated "
+    "system (predictable numbers; demonstration only; default 0)");
 SYSCTL_PROC(_net_inet_tcp, OID_AUTO, emu_lock,
     CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_MPSAFE | CTLFLAG_VNET, NULL, 0,
     aod_sysctl_lock, "I",
@@ -276,6 +379,306 @@ aod_replace(uint8_t *dst, const uint8_t *src, int len, uint16_t *cksum)
 		if (cksum != NULL)
 			*cksum = aod_cksum_fixup(*cksum, o, n);
 	}
+}
+
+static uint32_t
+aod_gcd(uint32_t a, uint32_t b)
+{
+	uint32_t t;
+
+	while (b != 0) {
+		t = a % b;
+		a = b;
+		b = t;
+	}
+	return (a);
+}
+
+/* Spread every bit of the key over the low bits (a 32-bit integer mix). */
+static uint32_t
+aod_mix(uint32_t h)
+{
+
+	h ^= h >> 16;
+	h *= 0x45d9f3b;
+	h ^= h >> 16;
+	h *= 0x45d9f3b;
+	h ^= h >> 16;
+	return (h);
+}
+
+/* sin(2 pi i / 256) * 32767 */
+static const int16_t aod_sin[257] = {
+	0, 804, 1608, 2410, 3212, 4011, 4808, 5602, 6393, 7179,
+	7962, 8739, 9512, 10278, 11039, 11793, 12539, 13279, 14010, 14732,
+	15446, 16151, 16846, 17530, 18204, 18868, 19519, 20159, 20787, 21403,
+	22005, 22594, 23170, 23731, 24279, 24811, 25329, 25832, 26319, 26790,
+	27245, 27683, 28105, 28510, 28898, 29268, 29621, 29956, 30273, 30571,
+	30852, 31113, 31356, 31580, 31785, 31971, 32137, 32285, 32412, 32521,
+	32609, 32678, 32728, 32757, 32767, 32757, 32728, 32678, 32609, 32521,
+	32412, 32285, 32137, 31971, 31785, 31580, 31356, 31113, 30852, 30571,
+	30273, 29956, 29621, 29268, 28898, 28510, 28105, 27683, 27245, 26790,
+	26319, 25832, 25329, 24811, 24279, 23731, 23170, 22594, 22005, 21403,
+	20787, 20159, 19519, 18868, 18204, 17530, 16846, 16151, 15446, 14732,
+	14010, 13279, 12539, 11793, 11039, 10278, 9512, 8739, 7962, 7179,
+	6393, 5602, 4808, 4011, 3212, 2410, 1608, 804, 0, -804,
+	-1608, -2410, -3212, -4011, -4808, -5602, -6393, -7179, -7962, -8739,
+	-9512, -10278, -11039, -11793, -12539, -13279, -14010, -14732, -15446, -16151,
+	-16846, -17530, -18204, -18868, -19519, -20159, -20787, -21403, -22005, -22594,
+	-23170, -23731, -24279, -24811, -25329, -25832, -26319, -26790, -27245, -27683,
+	-28105, -28510, -28898, -29268, -29621, -29956, -30273, -30571, -30852, -31113,
+	-31356, -31580, -31785, -31971, -32137, -32285, -32412, -32521, -32609, -32678,
+	-32728, -32757, -32767, -32757, -32728, -32678, -32609, -32521, -32412, -32285,
+	-32137, -31971, -31785, -31580, -31356, -31113, -30852, -30571, -30273, -29956,
+	-29621, -29268, -28898, -28510, -28105, -27683, -27245, -26790, -26319, -25832,
+	-25329, -24811, -24279, -23731, -23170, -22594, -22005, -21403, -20787, -20159,
+	-19519, -18868, -18204, -17530, -16846, -16151, -15446, -14732, -14010, -13279,
+	-12539, -11793, -11039, -10278, -9512, -8739, -7962, -7179, -6393, -5602,
+	-4808, -4011, -3212, -2410, -1608, -804, 0,
+};
+
+/*
+ * The shaped number for a connection from this peer, now.  Called with the
+ * mutex held.
+ */
+static uint32_t
+aod_isn_next(const struct in6_addr *faddr)
+{
+	struct aod_isnsrc *q;
+	uint64_t t, x;
+	int64_t sv;
+	uint32_t a, v, d;
+	int i, k;
+
+	a = faddr->s6_addr32[0] ^ faddr->s6_addr32[1] ^ faddr->s6_addr32[2] ^
+	    faddr->s6_addr32[3];
+	t = (uint64_t)sbttous(getsbinuptime());
+
+	/* the wave, by linear interpolation in the table */
+	x = ((t + aod_mix(a ^ V_aod_isn_key[1]) % AOD_ISN_PERIOD) %
+	    AOD_ISN_PERIOD) * 256;
+	i = (int)(x / AOD_ISN_PERIOD);
+	sv = aod_sin[i] + ((int64_t)(aod_sin[i + 1] - aod_sin[i]) *
+	    (int64_t)(x - (uint64_t)i * AOD_ISN_PERIOD)) / AOD_ISN_PERIOD;
+
+	v = aod_mix(a ^ V_aod_isn_key[0]) + (uint32_t)(t * AOD_ISN_RATE) +
+	    (uint32_t)(int32_t)((int64_t)AOD_ISN_AMP * sv / 32767) +
+	    (arc4random() & 63);
+
+	q = &V_aod_isn_src[aod_mix(a) % AOD_ISN_SRCS];
+	if (q->used && IN6_ARE_ADDR_EQUAL(&q->faddr, faddr)) {
+		d = v - q->cur;
+		/* Nmap wants the common divisor of the steps to be at most 6 */
+		for (k = 0; k < 64 && q->prev != 0 && d != 0 &&
+		    aod_gcd(d, q->prev) > 6; k++) {
+			v++;
+			d++;
+		}
+		q->prev = d;
+	} else {
+		q->faddr = *faddr;
+		q->used = 1;
+		q->prev = 0;
+	}
+	q->cur = v;
+	return (v);
+}
+
+static u_int
+aod_isn_hash(const struct in6_addr *faddr, uint16_t lport, uint16_t fport)
+{
+
+	return (aod_mix(faddr->s6_addr32[0] ^ faddr->s6_addr32[1] ^
+	    faddr->s6_addr32[2] ^ faddr->s6_addr32[3] ^
+	    ((uint32_t)lport << 16) ^ fport) % AOD_ISN_HASH);
+}
+
+/* Find the entry of a connection.  Called with the mutex held. */
+static struct aod_conn *
+aod_isn_find(const struct in6_addr *laddr, const struct in6_addr *faddr,
+    uint16_t lport, uint16_t fport)
+{
+	struct aod_conn *c;
+
+	LIST_FOREACH(c, &V_aod_isn_tbl[aod_isn_hash(faddr, lport, fport)],
+	    link) {
+		if (c->lport == lport && c->fport == fport &&
+		    IN6_ARE_ADDR_EQUAL(&c->faddr, faddr) &&
+		    IN6_ARE_ADDR_EQUAL(&c->laddr, laddr))
+			return (c);
+	}
+	return (NULL);
+}
+
+/* Drop the entries nobody used for a while.  Called with the mutex held. */
+static void
+aod_isn_expire(sbintime_t now)
+{
+	struct aod_conn *c, *tmp;
+	int i;
+
+	for (i = 0; i < AOD_ISN_HASH; i++) {
+		LIST_FOREACH_SAFE(c, &V_aod_isn_tbl[i], link, tmp) {
+			if (now - c->last > AOD_ISN_IDLE) {
+				LIST_REMOVE(c, link);
+				V_aod_isn_n--;
+				free(c, M_AODISN);
+			}
+		}
+	}
+}
+
+/*
+ * Apply the shaped sequence to one TCP segment.  out: the segment leaves
+ * this host.  Runs before everything else in the hooks, also when the
+ * personality is off, so that connections that were shaped keep working.
+ */
+static void
+aod_isn_segment(struct mbuf *m, void *iph, int hlen, bool v6, bool out)
+{
+	struct in6_addr laddr, faddr;
+	struct aod_conn *c;
+	struct tcphdr *th;
+	uint16_t *sump;
+	uint32_t old, new;
+	uint8_t thflags, *cp, *end;
+	sbintime_t now;
+	int kind, thlen;
+
+	if (V_aod_isn_tbl == NULL || (V_aod_isn_n == 0 && !V_aod_isn))
+		return;
+	if (m->m_len < hlen + (int)sizeof(struct tcphdr) || !M_WRITABLE(m))
+		return;
+	th = (struct tcphdr *)((char *)iph + hlen);
+	thlen = th->th_off << 2;
+	if (thlen < (int)sizeof(struct tcphdr) || m->m_len < hlen + thlen)
+		return;
+	thflags = tcp_get_flags(th) & (TH_SYN | TH_ACK | TH_FIN | TH_RST);
+
+	memset(&laddr, 0, sizeof(laddr));
+	memset(&faddr, 0, sizeof(faddr));
+	if (v6) {
+		struct ip6_hdr *ip6 = iph;
+
+		laddr = out ? ip6->ip6_src : ip6->ip6_dst;
+		faddr = out ? ip6->ip6_dst : ip6->ip6_src;
+	} else {
+		struct ip *ip = iph;
+
+		laddr.s6_addr32[3] = out ? ip->ip_src.s_addr : ip->ip_dst.s_addr;
+		faddr.s6_addr32[3] = out ? ip->ip_dst.s_addr : ip->ip_src.s_addr;
+	}
+
+	now = getsbinuptime();
+	mtx_lock(&V_aod_isn_mtx);
+	c = aod_isn_find(&laddr, &faddr, out ? th->th_sport : th->th_dport,
+	    out ? th->th_dport : th->th_sport);
+	kind = V_aod_kind;
+	if (c == NULL && out && thflags == (TH_SYN | TH_ACK) && V_aod_isn &&
+	    kind > AOD_EMU_FREEBSD && kind <= AOD_EMU_MAX) {
+		/* a connection is being accepted: give it the next number */
+		if (V_aod_isn_n >= AOD_ISN_MAX)
+			aod_isn_expire(now);
+		if (V_aod_isn_n < AOD_ISN_MAX)
+			c = malloc(sizeof(*c), M_AODISN, M_NOWAIT | M_ZERO);
+		if (c != NULL) {
+			c->laddr = laddr;
+			c->faddr = faddr;
+			c->lport = th->th_sport;
+			c->fport = th->th_dport;
+			c->delta = aod_isn_next(&faddr) - ntohl(th->th_seq);
+			LIST_INSERT_HEAD(&V_aod_isn_tbl[aod_isn_hash(&faddr,
+			    c->lport, c->fport)], c, link);
+			V_aod_isn_n++;
+		}
+	}
+	if (c == NULL) {
+		mtx_unlock(&V_aod_isn_mtx);
+		return;
+	}
+	c->last = now;
+
+	if (out) {
+		/* a checksum still to be computed does not cover the number */
+		sump = (m->m_pkthdr.csum_flags &
+		    (v6 ? CSUM_TCP_IPV6 : CSUM_TCP)) != 0 ? NULL : &th->th_sum;
+		old = th->th_seq;
+		new = htonl(ntohl(old) + c->delta);
+		aod_replace((uint8_t *)&th->th_seq, (uint8_t *)&new, 4, sump);
+	} else {
+		sump = &th->th_sum;
+		if (thflags & TH_ACK) {
+			old = th->th_ack;
+			new = htonl(ntohl(old) - c->delta);
+			aod_replace((uint8_t *)&th->th_ack, (uint8_t *)&new, 4,
+			    sump);
+		}
+		/* SACK blocks name our numbers too (left alone at an odd offset) */
+		cp = (uint8_t *)(th + 1);
+		end = (uint8_t *)th + thlen;
+		while (cp < end) {
+			int olen;
+
+			if (*cp == TCPOPT_EOL)
+				break;
+			if (*cp == TCPOPT_NOP) {
+				cp++;
+				continue;
+			}
+			if (cp + 1 >= end || cp[1] < 2 || cp + cp[1] > end)
+				break;
+			olen = cp[1];
+			if (*cp == TCPOPT_SACK && ((cp - (uint8_t *)th) & 1) == 0) {
+				uint8_t *bp;
+
+				for (bp = cp + 2; bp + 4 <= cp + olen; bp += 4) {
+					memcpy(&old, bp, 4);
+					new = htonl(ntohl(old) - c->delta);
+					aod_replace(bp, (uint8_t *)&new, 4, sump);
+				}
+			}
+			cp += olen;
+		}
+	}
+	if (thflags & TH_RST) {
+		LIST_REMOVE(c, link);
+		V_aod_isn_n--;
+		free(c, M_AODISN);
+	}
+	mtx_unlock(&V_aod_isn_mtx);
+}
+
+static void
+aod_isn_v4(struct mbuf *m, bool out)
+{
+	struct ip *ip;
+	int hlen;
+
+	if (V_aod_isn_tbl == NULL || (V_aod_isn_n == 0 && !V_aod_isn) ||
+	    m->m_len < (int)sizeof(struct ip))
+		return;
+	ip = mtod(m, struct ip *);
+	hlen = ip->ip_hl << 2;
+	if (ip->ip_v != IPVERSION || hlen < (int)sizeof(struct ip) ||
+	    ip->ip_p != IPPROTO_TCP ||
+	    (ip->ip_off & htons(IP_MF | IP_OFFMASK)) != 0)
+		return;
+	aod_isn_segment(m, ip, hlen, false, out);
+}
+
+static void
+aod_isn_v6(struct mbuf *m, bool out)
+{
+	struct ip6_hdr *ip6;
+
+	if (V_aod_isn_tbl == NULL || (V_aod_isn_n == 0 && !V_aod_isn) ||
+	    m->m_len < (int)sizeof(struct ip6_hdr))
+		return;
+	ip6 = mtod(m, struct ip6_hdr *);
+	if ((ip6->ip6_vfc & IPV6_VERSION_MASK) != IPV6_VERSION ||
+	    ip6->ip6_nxt != IPPROTO_TCP)
+		return;
+	aod_isn_segment(m, ip6, sizeof(struct ip6_hdr), true, out);
 }
 
 static uint16_t
@@ -523,6 +926,8 @@ aod_check_out(struct mbuf **mp, struct ifnet *ifp __unused, int flags,
 	bool syn, setid;
 	int kind, hlen;
 
+	if ((flags & PFIL_FWD) == 0)
+		aod_isn_v4(*mp, true);
 	kind = V_aod_kind;
 	if (kind <= AOD_EMU_FREEBSD || kind > AOD_EMU_MAX)
 		return (PFIL_PASS);
@@ -660,6 +1065,7 @@ aod_check_in(struct mbuf **mp, struct ifnet *ifp __unused,
 	uint8_t thflags;
 	int kind, hlen;
 
+	aod_isn_v4(*mp, false);
 	kind = V_aod_kind;
 	if (kind <= AOD_EMU_FREEBSD || kind > AOD_EMU_MAX)
 		return (PFIL_PASS);
@@ -824,6 +1230,8 @@ aod_check_out6(struct mbuf **mp, struct ifnet *ifp, int flags,
 	uint8_t hlim;
 	int kind;
 
+	if ((flags & PFIL_FWD) == 0)
+		aod_isn_v6(*mp, true);
 	kind = V_aod_kind;
 	if (kind <= AOD_EMU_FREEBSD || kind > AOD_EMU_MAX)
 		return (PFIL_PASS);
@@ -906,6 +1314,7 @@ aod_check_in6(struct mbuf **mp, struct ifnet *ifp, int flags __unused,
 	uint8_t thflags;
 	int kind, hlen;
 
+	aod_isn_v6(*mp, false);
 	kind = V_aod_kind;
 	if (kind <= AOD_EMU_FREEBSD || kind > AOD_EMU_MAX)
 		return (PFIL_PASS);
@@ -1018,9 +1427,18 @@ aod_hook_one(pfil_hook_t *hookp, pfil_mbuf_chk_t fn, int dir,
 static void
 aod_vnet_init(const void *unused __unused)
 {
-	int error;
+	int error, i;
 
 	atomic_store_int(&V_aod_ipid, arc4random());
+	mtx_init(&V_aod_isn_mtx, "aod_isn", NULL, MTX_DEF);
+	V_aod_isn_tbl = malloc(sizeof(struct aod_connhead) * AOD_ISN_HASH,
+	    M_AODISN, M_WAITOK);
+	for (i = 0; i < AOD_ISN_HASH; i++)
+		LIST_INIT(&V_aod_isn_tbl[i]);
+	V_aod_isn_src = malloc(sizeof(struct aod_isnsrc) * AOD_ISN_SRCS,
+	    M_AODISN, M_WAITOK | M_ZERO);
+	V_aod_isn_key[0] = arc4random();
+	V_aod_isn_key[1] = arc4random();
 	error = aod_hook_one(&V_aod_out_hook, aod_check_out, PFIL_OUT,
 	    "default-out", false);
 	if (error == 0)
@@ -1058,6 +1476,24 @@ aod_vnet_uninit(const void *unused __unused)
 	V_aod_in6_hook = V_aod_out6_hook = NULL;
 	/* let packets still inside the hooks finish before the code goes away */
 	NET_EPOCH_WAIT();
+	if (V_aod_isn_tbl != NULL) {
+		struct aod_conn *c;
+		int i;
+
+		for (i = 0; i < AOD_ISN_HASH; i++) {
+			while ((c = LIST_FIRST(&V_aod_isn_tbl[i])) != NULL) {
+				LIST_REMOVE(c, link);
+				free(c, M_AODISN);
+			}
+		}
+		free(V_aod_isn_tbl, M_AODISN);
+		V_aod_isn_tbl = NULL;
+		free(V_aod_isn_src, M_AODISN);
+		V_aod_isn_src = NULL;
+		V_aod_isn_n = 0;
+		V_aod_isn = 0;
+		mtx_destroy(&V_aod_isn_mtx);
+	}
 }
 VNET_SYSUNINIT(aod_vnet_uninit, SI_SUB_PROTO_FIREWALL, SI_ORDER_ANY,
     aod_vnet_uninit, NULL);
