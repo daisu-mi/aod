@@ -130,7 +130,7 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		.opt_order = AOD_OPT_LINUX, .wscale = 7,
 		.ts_per_host = 1,
 		/* id 0 on SYN|ACK and RST, counting on everything else */
-		.ipid_stride = 1, .ipid_tcp_only = 1,
+		.ipid_stride = 1, .ipid_tcp_only = 1, .ipid_jitter = 1,
 		.synfin_reply = AOD_SYNFIN_DROP,
 	},
 	[AOD_EMU_WIN11] = {
@@ -170,7 +170,7 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		.syn_win6 = 0xfd20,
 		.ttl = 64, .icmp_ttl = 64,
 		.opt_order = AOD_OPT_LINUX, .wscale = 7,
-		.ipid_stride = 1, .ipid_tcp_only = 1,
+		.ipid_stride = 1, .ipid_tcp_only = 1, .ipid_jitter = 1,
 		.synfin_reply = AOD_SYNFIN_DROP,
 	},
 };
@@ -253,12 +253,17 @@ VNET_DEFINE_STATIC(struct aod_connhead *, aod_isn_tbl);
 VNET_DEFINE_STATIC(int, aod_isn_n);		/* entries in the table */
 VNET_DEFINE_STATIC(struct aod_isnsrc *, aod_isn_src);	/* per peer, see below */
 VNET_DEFINE_STATIC(uint32_t, aod_isn_key[2]);	/* for base and phase */
+#define	AOD_IDB		256			/* buckets of the Linux-style IP id */
+VNET_DEFINE_STATIC(uint32_t, aod_idb_id[AOD_IDB]);
+VNET_DEFINE_STATIC(uint32_t, aod_idb_ms[AOD_IDB]);
 #define	V_aod_isn		VNET(aod_isn)
 #define	V_aod_isn_mtx		VNET(aod_isn_mtx)
 #define	V_aod_isn_tbl		VNET(aod_isn_tbl)
 #define	V_aod_isn_n		VNET(aod_isn_n)
 #define	V_aod_isn_src		VNET(aod_isn_src)
 #define	V_aod_isn_key		VNET(aod_isn_key)
+#define	V_aod_idb_id		VNET(aod_idb_id)
+#define	V_aod_idb_ms		VNET(aod_idb_ms)
 #define	V_aod_kind		VNET(aod_kind)
 #define	V_aod_lock		VNET(aod_lock)
 #define	V_aod_ipid		VNET(aod_ipid)
@@ -460,7 +465,7 @@ aod_isn_next(const struct in6_addr *faddr)
 
 	a = faddr->s6_addr32[0] ^ faddr->s6_addr32[1] ^ faddr->s6_addr32[2] ^
 	    faddr->s6_addr32[3];
-	t = (uint64_t)sbttous(getsbinuptime());
+	t = (uint64_t)sbttous(sbinuptime());
 
 	/* the wave, by linear interpolation in the table */
 	x = ((t + aod_mix(a ^ V_aod_isn_key[1]) % AOD_ISN_PERIOD) %
@@ -687,6 +692,36 @@ aod_isn_v6(struct mbuf *m, bool out)
 	    ip6->ip6_nxt != IPPROTO_TCP)
 		return;
 	aod_isn_segment(m, ip6, sizeof(struct ip6_hdr), true, out);
+}
+
+/*
+ * The IP id Linux gives a datagram without DF and without a connected
+ * socket, such as an ICMP echo reply (net/ipv4/route.c, ip_idents_reserve):
+ * one counter per bucket chosen by a keyed hash of the addresses and the
+ * protocol; when the bucket was last used in an earlier millisecond, the
+ * counter first jumps by a random amount below the number of milliseconds
+ * that have passed.
+ */
+static uint16_t
+aod_linux_ipid(const struct ip *ip)
+{
+	uint32_t b, now, old, delta, id;
+
+	b = aod_mix(ip->ip_dst.s_addr ^ ip->ip_src.s_addr ^
+	    ((uint32_t)ip->ip_p << 8) ^ V_aod_isn_key[0]) % AOD_IDB;
+	now = (uint32_t)sbttoms(sbinuptime());	/* to the millisecond, as jiffies at 1000 Hz */
+	delta = 0;
+	mtx_lock(&V_aod_isn_mtx);
+	old = V_aod_idb_ms[b];
+	if (old == 0)
+		V_aod_idb_id[b] = arc4random();
+	else if (old != now)
+		delta = arc4random_uniform(now - old);
+	V_aod_idb_ms[b] = now;
+	id = V_aod_idb_id[b] + delta;
+	V_aod_idb_id[b] = id + 1;
+	mtx_unlock(&V_aod_isn_mtx);
+	return ((uint16_t)id);
 }
 
 static uint16_t
@@ -979,6 +1014,9 @@ aod_check_out(struct mbuf **mp, struct ifnet *ifp __unused, int flags,
 
 	if (setid)
 		ip->ip_id = htons(aod_next_ipid(p, syn));
+	else if (p->ipid_jitter && ip->ip_p != IPPROTO_TCP &&
+	    (ip->ip_off & htons(IP_DF)) == 0)
+		ip->ip_id = htons(aod_linux_ipid(ip));
 
 	return (PFIL_PASS);
 }
