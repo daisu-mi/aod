@@ -102,6 +102,9 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		/* 44 * 1460 without timestamps, 45 * 1448 with */
 		.synack_win = { { 0xfaf0, 0xfaf0 }, { 0xfe88, 0xfe88 } },
 		.syn_win = 0xfaf0,
+		/* over IPv6 the MSS is 1440: 45 * 1440, and 45 * 1428 with timestamps */
+		.synack_win6 = { { 0xfd20, 0xfd20 }, { 0xfb04, 0xfb04 } },
+		.syn_win6 = 0xfd20,
 		.ttl = 64, .icmp_ttl = 64,
 		.opt_order = AOD_OPT_LINUX, .wscale = 7,
 		.ts_per_host = 1,
@@ -120,6 +123,7 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		 */
 		.synack_win6 = { { 0xfc94, 0xffff }, { 0xfed0, 0xffff } },
 		.syn_win = 0xfaf0,
+		.syn_win6 = 0xfd20,	/* 45 * 1440, as the Windows 11 guest sent */
 		.ttl = 128, .icmp_ttl = 128,
 		.ipid_stride = 1,
 		.opt_order = AOD_OPT_WINDOWS, .wscale = 8,
@@ -140,6 +144,8 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		.kind = AOD_EMU_LINUX7,
 		.synack_win = { { 0xfaf0, 0xfaf0 }, { 0xfe88, 0xfe88 } },
 		.syn_win = 0xfaf0,
+		.synack_win6 = { { 0xfd20, 0xfd20 }, { 0xfb04, 0xfb04 } },
+		.syn_win6 = 0xfd20,
 		.ttl = 64, .icmp_ttl = 64,
 		.opt_order = AOD_OPT_LINUX,
 		.ipid_stride = 1, .ipid_tcp_only = 1,
@@ -392,7 +398,7 @@ aod_out_tcp(const struct aod_profile *p, struct sk_buff *skb,
 	}
 
 	if (!th->ack)
-		win = p->syn_win;
+		win = (iph == NULL && p->syn_win6 != 0) ? p->syn_win6 : p->syn_win;
 	else if (iph == NULL && p->synack_win6[o.ts][o.ws] != 0)
 		win = p->synack_win6[o.ts][o.ws];
 	else

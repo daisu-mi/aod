@@ -50,6 +50,7 @@ struct aod_profile {
 	/* the same over IPv6; all 0 = use synack_win */
 	uint16_t	synack_win6[2][2];
 	uint16_t	syn_win;	/* advertised window on SYN, 0 = leave */
+	uint16_t	syn_win6;	/* the same over IPv6, 0 = use syn_win */
 	uint8_t		ttl;		/* IP TTL except ICMP, 0 = leave */
 	uint8_t		icmp_ttl;	/* IP TTL for ICMP, 0 = leave */
 	uint8_t		set_df;		/* AOD_DF_* for TCP */
