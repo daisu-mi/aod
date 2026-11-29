@@ -136,9 +136,8 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		.na_lladdr = 1,
 	},
 	/*
-	 * A 2 GB Ubuntu 26.04.1 guest as we measured it: window scale 8
-	 * (FreeBSD's own value) and a timestamp clock that differs per
-	 * connection (also FreeBSD's default), otherwise as AOD_EMU_LINUX.
+	 * RHEL 9.9 (kernel 5.14.0-741.20.1.el9_9) as we measured it: as
+	 * AOD_EMU_LINUX, but with timestamp offsets per connection.
 	 */
 	[AOD_EMU_LINUX7] = {
 		.kind = AOD_EMU_LINUX7,
@@ -147,7 +146,7 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		.synack_win6 = { { 0xfd20, 0xfd20 }, { 0xfb04, 0xfb04 } },
 		.syn_win6 = 0xfd20,
 		.ttl = 64, .icmp_ttl = 64,
-		.opt_order = AOD_OPT_LINUX,
+		.opt_order = AOD_OPT_LINUX, .wscale = 7,
 		.ipid_stride = 1, .ipid_tcp_only = 1,
 		.synfin_reply = AOD_SYNFIN_DROP,
 	},

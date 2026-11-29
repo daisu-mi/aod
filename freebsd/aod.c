@@ -111,6 +111,13 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		.ipid_zero_on_syn = 1,
 		.null_reply = AOD_NULL_RSTACK,
 	},
+	/*
+	 * The entry "Linux 4.15 - 5.19" of Nmap's database: window scale 7 and
+	 * one timestamp offset per peer host, which the entry asks for
+	 * (TS=9|A).  Linux has used an offset per connection since 4.10, so a
+	 * real host no longer matches that entry exactly; this personality
+	 * does.
+	 */
 	[AOD_EMU_LINUX] = {
 		.kind = AOD_EMU_LINUX,
 		/* 44 * 1460 without timestamps, 45 * 1448 with */
@@ -150,9 +157,10 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		.na_lladdr = 1,
 	},
 	/*
-	 * A 2 GB Ubuntu 26.04.1 guest as we measured it: window scale 8
-	 * (FreeBSD's own value) and a timestamp clock that differs per
-	 * connection (also FreeBSD's default), otherwise as AOD_EMU_LINUX.
+	 * RHEL 9.9 (kernel 5.14.0-741.20.1.el9_9) as we measured it: as
+	 * AOD_EMU_LINUX, but with timestamp offsets per connection (FreeBSD's
+	 * default too).  Nmap 7.98 gives the real host no exact match, and this
+	 * personality the same guesses.
 	 */
 	[AOD_EMU_LINUX7] = {
 		.kind = AOD_EMU_LINUX7,
@@ -161,7 +169,7 @@ static const struct aod_profile aod_profiles[AOD_EMU_MAX + 1] = {
 		.synack_win6 = { { 0xfd20, 0xfd20 }, { 0xfb04, 0xfb04 } },
 		.syn_win6 = 0xfd20,
 		.ttl = 64, .icmp_ttl = 64,
-		.opt_order = AOD_OPT_LINUX,
+		.opt_order = AOD_OPT_LINUX, .wscale = 7,
 		.ipid_stride = 1, .ipid_tcp_only = 1,
 		.synfin_reply = AOD_SYNFIN_DROP,
 	},
@@ -320,8 +328,8 @@ SYSCTL_PROC(_net_inet_tcp, OID_AUTO, emu_kind,
     CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_MPSAFE | CTLFLAG_VNET, NULL, 0,
     aod_sysctl_kind, "I",
     "Emulate another kind of tcp stacks (0 off, 1 FreeBSD, 2 NetBSD, "
-    "3 Windows, 4 Windows 2000, 5 Cisco, 6 Linux (nmap database), "
-    "7 Linux (as measured), 8 Windows 11)");
+    "3 Windows, 4 Windows 2000, 5 Cisco, 6 Linux (nmap database entry), "
+    "7 Linux (as RHEL 9 measured), 8 Windows 11)");
 static int
 aod_sysctl_isn(SYSCTL_HANDLER_ARGS)
 {
