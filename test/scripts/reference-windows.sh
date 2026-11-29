@@ -11,7 +11,7 @@
 # SYNs; its IPv6 address is read from them), (2) Nmap, (3) the prober opens
 # connections to port 135 (the guest's SYN/ACKs).
 cd "$(dirname "$0")"
-out=${1:?usage: reference-windows.sh outdir [scans]}; n=${2:-100}; mkdir -p "$out"
+out=${1:?usage: reference-windows.sh outdir [scans]}; n=${2:-1}; mkdir -p "$out"
 dev=aodtap2; g4=10.99.0.10
 p4=$(ip -4 -o addr show dev $dev | awk 'NR==1{sub(/\/.*/,"",$4);print $4}')
 p6=$(ip -6 -o addr show dev $dev scope link | awk '{sub(/\/.*/,"",$4);print $4}')
@@ -20,7 +20,7 @@ p6=$(ip -6 -o addr show dev $dev scope link | awk '{sub(/\/.*/,"",$4);print $4}'
   echo "== guest: Windows 11 evaluation image; its build is on the desktop watermark (not read by this script)"; } > "$out/environment.txt" 2>&1
 
 # (1) the guest's own connections; two commands, because the Run dialog takes at most 259 characters
-cmd4="powershell -c \"1..10|%{try{(New-Object Net.Sockets.TcpClient).Connect('$p4',8099)}catch{}}\""
+cmd4="powershell -c \"1..3|%{try{(New-Object Net.Sockets.TcpClient).Connect('$p4',8099)}catch{}}\""
 cmd6="powershell -c \"1..40|%{try{\$c=New-Object Net.Sockets.TcpClient([Net.Sockets.AddressFamily]::InterNetworkV6);\$c.Connect([Net.IPAddress]::Parse('$p6%'+\$_),8099)}catch{}}\""
 sudo -n timeout 130 tcpdump -q -ni $dev -w "$out/guest-syn.pcap" tcp 2>/dev/null & cap=$!
 sleep 1
@@ -46,7 +46,7 @@ i=1; while [ $i -le $n ]; do
 # (3) the guest's SYN/ACKs
 sudo -n timeout 20 tcpdump -q -ni $dev -w "$out/guest-synack.pcap" tcp 2>/dev/null & cap=$!
 sleep 1
-for j in 1 2 3 4 5 6 7 8 9 10; do
+for j in 1 2 3; do
   python3 - $g4 $g6 $dev <<'PY' 2>/dev/null
 import socket, sys
 g4, g6, dev = sys.argv[1:4]

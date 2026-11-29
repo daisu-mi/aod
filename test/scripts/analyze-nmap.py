@@ -7,6 +7,9 @@ Usage:
 Each GLOB names the output files of one target (for example
 "kind7=out/kind7-nmap4-run*.txt"). For every set the script prints
   - how many outputs there are and how often each verdict line occurs,
+  - how many tries Nmap made inside each run (with -d or -v it prints
+    "OS detection (try #N)"; it repeats the measurement, up to five times,
+    until one try matches a database entry perfectly, and reports the best),
   - for the tests whose values do not depend on timing (OPS, WIN, ECN, T1-T7,
     U1, IE): how many distinct values occur and which,
   - for the SEQ test, whose values are computed from six probes and change
@@ -25,22 +28,24 @@ VERDICT = re.compile(r"^(OS details|No exact OS matches|No OS matches|Aggressive
 def parse(path):
     text = open(path, errors="replace").read()
     verdict = [l.strip()[:120] for l in text.splitlines() if VERDICT.match(l)]
+    tries = len(re.findall(r"OS detection \(try #\d+\)", text))
     fp = "".join(l[3:] for l in text.splitlines() if l.startswith("OS:"))
     if not fp:
         m = re.search(r"TCP/IP fingerprint:\n((?:[A-Z0-9]+\(.*\)\n)+)", text)
         fp = m.group(1).replace("\n", "") if m else ""
     tests = dict(re.findall(r"([A-Z][A-Z0-9]*)\(([^)]*)\)", fp))
-    return verdict, tests
+    return verdict, tests, tries
 
 def fields(s):
     return dict(f.split("=", 1) for f in s.split("%") if "=" in f)
 
 def summarise(name, files):
-    out = {"n": len(files), "verdict": collections.Counter(), "fixed": {}, "num": {}, "cat": {}, "nofp": 0}
+    out = {"n": len(files), "tries": collections.Counter(), "verdict": collections.Counter(), "fixed": {}, "num": {}, "cat": {}, "nofp": 0}
     fixed = {t: collections.Counter() for t in FIXED}
     num = {k: [] for k in NUM}; cat = {k: collections.Counter() for k in CAT}
     for f in files:
-        verdict, tests = parse(f)
+        verdict, tests, tries = parse(f)
+        out["tries"][tries] += 1
         out["verdict"][" / ".join(verdict) or "(no verdict line)"] += 1
         if "SEQ" not in tests and "OPS" not in tests:
             out["nofp"] += 1; continue
@@ -57,6 +62,8 @@ def summarise(name, files):
     print(f"=== {name}: {out['n']} outputs")
     for v, c in out["verdict"].most_common():
         print(f"  {c:4d}  {v}")
+    print("  tries Nmap made inside one run (it measures again, up to five times, until a perfect match): "
+          + ", ".join(f"{t} tries: {c} output(s)" for t, c in sorted(out["tries"].items())))
     if out["nofp"] == out["n"]:
         print("  (no IPv4-style test lines: verdicts only)"); return out
     if out["nofp"]:

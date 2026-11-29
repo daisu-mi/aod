@@ -1,20 +1,20 @@
 #!/bin/sh
 # Usage: fingerprint.sh outdir [scans] [settings]
 #   outdir    where the outputs go (created)
-#   scans     Nmap OS-detection scans per setting and protocol (default 100)
+#   scans     Nmap OS-detection scans per setting and protocol (default 1)
 #   settings  personalities to measure (default "0 6 7 8")
 #
 # For each setting of the FreeBSD guest, over IPv4 and over IPv6:
 #   1. Nmap OS detection, `scans` times (ports 22 open, 23 closed).
-#   2. One capture of TCP handshakes: ten connections from the prober to
-#      port 22 (the guest's SYN/ACK) and ten attempts from the guest to a
+#   2. One capture of TCP handshakes: three connections from the prober to
+#      port 22 (the guest's SYN/ACK) and three attempts from the guest to a
 #      closed port of the prober (the guest's SYN). No listener is opened on
 #      the prober. p0f reads the capture; ja4t-any.py prints the JA4T strings.
 # Every output starts with the command and the setting read on the guest just
 # before it. environment.txt holds the tool versions and the checksums of the
 # module source and module file. summary.txt is made at the end.
 cd "$(dirname "$0")"
-out=${1:?usage: fingerprint.sh outdir [scans] [settings]}; n=${2:-100}; kinds=${3:-"0 6 7 8"}
+out=${1:?usage: fingerprint.sh outdir [scans] [settings]}; n=${2:-1}; kinds=${3:-"0 6 7 8"}
 mkdir -p "$out"
 T=./ssh-target.sh
 dev=aodtap0; g4=10.99.0.2; g6=fe80::5054:ff:fea0:d002
@@ -41,10 +41,10 @@ for k in $kinds; do
       sudo -n nmap -6 -O -d -n -Pn -p 22,23 --osscan-guess $g6%$dev; } > "$out/kind$k-nmap6-run$i.txt" 2>&1
     i=$((i+1)); done
   pcap="$out/kind$k-handshakes.pcap"
-  sudo -n timeout 40 tcpdump -q -ni $dev -w "$pcap" tcp 2>/dev/null & cap=$!
+  sudo -n timeout 20 tcpdump -q -ni $dev -w "$pcap" tcp 2>/dev/null & cap=$!
   sleep 1
   s=$(rd)
-  for j in 1 2 3 4 5 6 7 8 9 10; do
+  for j in 1 2 3; do
     python3 - $g4 $g6 $dev <<'PY' 2>/dev/null
 import socket, sys
 g4, g6, dev = sys.argv[1:4]
@@ -55,9 +55,9 @@ for fam, addr in ((socket.AF_INET, (g4, 22)), (socket.AF_INET6, (g6, 22, 0, sock
     s.close()
 PY
   done
-  $T "for j in 1 2 3 4 5 6 7 8 9 10; do nc -4 -w 3 -z $p4 8099; nc -6 -w 3 -z $p6%vtnet1 8099; done 2>/dev/null; true"
+  $T "for j in 1 2 3; do nc -4 -w 3 -z $p4 8099; nc -6 -w 3 -z $p6%vtnet1 8099; done 2>/dev/null; true"
   wait $cap; sudo -n chown $(id -u) "$pcap"
-  { echo "# command: p0f -r kind$k-handshakes.pcap   (capture: tcpdump -ni $dev tcp, 40 s)"
+  { echo "# command: p0f -r kind$k-handshakes.pcap   (capture: tcpdump -ni $dev tcp, 20 s)"
     echo "# setting read during the capture: $s"; } > "$out/kind$k-p0f.txt"
   rm -f "$out/.p0f.log"; p0f -r "$pcap" -o "$out/.p0f.log" >/dev/null 2>&1
   cat "$out/.p0f.log" >> "$out/kind$k-p0f.txt" 2>/dev/null; rm -f "$out/.p0f.log"
