@@ -2,11 +2,11 @@
 # Usage: reference-ubuntu.sh outdir [scans]
 # The same measurements as fingerprint.sh, on the unmodified Ubuntu reference
 # guest (10.99.0.6 on aodtap1): Nmap OS detection over IPv4 and IPv6, and one
-# capture of handshakes (three connections from the prober to port 22, three
+# capture of handshakes (ten connections from the prober to port 22, three
 # attempts from the guest to a closed port of the prober) read by p0f and
 # ja4t-any.py. Nothing is changed on the guest; it only runs nc.
 cd "$(dirname "$0")"
-out=${1:?usage: reference-ubuntu.sh outdir [scans]}; n=${2:-5}; mkdir -p "$out"
+out=${1:?usage: reference-ubuntu.sh outdir [scans]}; n=${2:-100}; mkdir -p "$out"
 T=./ssh-linux.sh; dev=aodtap1; gdev=ens4; g4=10.99.0.6
 g6=$($T "ip -6 -o addr show dev $gdev scope link" | awk '{sub(/\/.*/,"",$4);print $4}') || exit 1
 p4=$(ip -4 -o addr show dev $dev | awk 'NR==1{sub(/\/.*/,"",$4);print $4}')
@@ -17,15 +17,15 @@ g6p=$(python3 -c "import ipaddress,sys; print(':'.join(format(int(x,16),'x') for
   echo "== guest"; $T 'uname -r; cat /etc/os-release | grep PRETTY; lsmod | grep -c aod_linux; sysctl net.ipv4.tcp_timestamps net.ipv4.tcp_ecn net.ipv4.tcp_window_scaling; free -m | sed -n 2p'
   echo "== addresses"; echo "guest $g4 $g6; prober $p4 $p6 on $dev"; } > "$out/environment.txt" 2>&1
 i=1; while [ $i -le $n ]; do
-  { echo "# command: nmap -O -n -Pn -p 22,23 --osscan-guess $g4"
-    sudo -n nmap -O -n -Pn -p 22,23 --osscan-guess $g4; } > "$out/nmap4-run$i.txt" 2>&1
-  { echo "# command: nmap -6 -O -n -Pn -p 22,23 --osscan-guess $g6%$dev"
-    sudo -n nmap -6 -O -n -Pn -p 22,23 --osscan-guess $g6%$dev; } > "$out/nmap6-run$i.txt" 2>&1
+  { echo "# command: nmap -O -d -n -Pn -p 22,23 --osscan-guess $g4"
+    sudo -n nmap -O -d -n -Pn -p 22,23 --osscan-guess $g4; } > "$out/nmap4-run$i.txt" 2>&1
+  { echo "# command: nmap -6 -O -d -n -Pn -p 22,23 --osscan-guess $g6%$dev"
+    sudo -n nmap -6 -O -d -n -Pn -p 22,23 --osscan-guess $g6%$dev; } > "$out/nmap6-run$i.txt" 2>&1
   i=$((i+1)); done
 pcap="$out/handshakes.pcap"
-sudo -n timeout 16 tcpdump -q -ni $dev -w "$pcap" tcp 2>/dev/null & cap=$!
+sudo -n timeout 40 tcpdump -q -ni $dev -w "$pcap" tcp 2>/dev/null & cap=$!
 sleep 1
-for j in 1 2 3; do
+for j in 1 2 3 4 5 6 7 8 9 10; do
   python3 - $g4 $g6 $dev <<'PY' 2>/dev/null
 import socket, sys
 g4, g6, dev = sys.argv[1:4]
@@ -36,9 +36,9 @@ for fam, addr in ((socket.AF_INET, (g4, 22)), (socket.AF_INET6, (g6, 22, 0, sock
     s.close()
 PY
 done
-$T "for j in 1 2 3; do nc -4 -w 3 -z $p4 8099; nc -6 -w 3 -z $p6%$gdev 8099; done 2>/dev/null; true"
+$T "for j in 1 2 3 4 5 6 7 8 9 10; do nc -4 -w 3 -z $p4 8099; nc -6 -w 3 -z $p6%$gdev 8099; done 2>/dev/null; true"
 wait $cap; sudo -n chown $(id -u) "$pcap"
-echo "# command: p0f -r handshakes.pcap   (capture: tcpdump -ni $dev tcp, 16 s)" > "$out/p0f.txt"
+echo "# command: p0f -r handshakes.pcap   (capture: tcpdump -ni $dev tcp, 40 s)" > "$out/p0f.txt"
 rm -f "$out/.p0f.log"; p0f -r "$pcap" -o "$out/.p0f.log" >/dev/null 2>&1; cat "$out/.p0f.log" >> "$out/p0f.txt"; rm -f "$out/.p0f.log"
 { echo "# command: ja4t-any.py handshakes.pcap"; python3 ja4t-any.py "$pcap"; } > "$out/ja4t.txt" 2>&1
 { for v in 4 6; do echo "Nmap IPv$v ($n scans):"
