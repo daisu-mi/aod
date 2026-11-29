@@ -12,6 +12,7 @@ import csv, os, subprocess, sys
 
 d = sys.argv[1]
 hosts = [("freebsd", "FreeBSD 15.1, module off"),
+         ("rhel", "RHEL 9.9 (Linux 5.14)"),
          ("ubuntu", "Ubuntu 26.04.1 (Linux 7.0)"),
          ("windows", "Windows 11 (build 22621)"),
          ("shaped", r"FreeBSD 15.1, module with \texttt{emu\_isn=1}")]

@@ -92,12 +92,16 @@ for arg in sys.argv[1:]:
 if len(sets) == 2 and all(s[1]["nofp"] < s[1]["n"] for s in sets):
     (a, A), (b, B) = sets
     print(f"=== {a} against {b}")
+    print("  fixed tests:")
     for t in FIXED:
         same = set(A["fixed"][t]) == set(B["fixed"][t])
         print(f"    {t:3} {'same values' if same else 'DIFFERENT'}")
+    print("  SEQ (computed from six probes; SP, ISR, GCD and TS change from scan to scan on one host):")
     for k in NUM:
         if A["num"][k] and B["num"][k]:
-            lo, hi = max(min(A["num"][k]), min(B["num"][k])), min(max(A["num"][k]), max(B["num"][k]))
-            print(f"    {k:3} ranges {'overlap' if lo <= hi else 'DO NOT OVERLAP'}: {min(A['num'][k]):X}-{max(A['num'][k]):X} against {min(B['num'][k]):X}-{max(B['num'][k]):X}")
+            print(f"    {k:3} {min(A['num'][k]):X}-{max(A['num'][k]):X} against {min(B['num'][k]):X}-{max(B['num'][k]):X}")
     for k in CAT:
-        print(f"    {k:3} {'same values' if set(A['cat'][k]) == set(B['cat'][k]) else 'DIFFERENT'}: {dict(A['cat'][k])} against {dict(B['cat'][k])}")
+        tag = "" if k == "TS" else ("  same values" if set(A['cat'][k]) == set(B['cat'][k]) else "  DIFFERENT")
+        print(f"    {k:3} {dict(A['cat'][k])} against {dict(B['cat'][k])}{tag}")
+    nd = [t for t in FIXED if set(A["fixed"][t]) != set(B["fixed"][t])]
+    print(f"  fixed tests with the same values: {len(FIXED) - len(nd)} of {len(FIXED)}" + (f"; different: {', '.join(nd)}" if nd else ""))
