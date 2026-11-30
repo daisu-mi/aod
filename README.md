@@ -184,9 +184,13 @@ of five rounds (`test/results/official-c687911/overhead/`).
 | IPv6, 7 | 2.81 | 19.78 | 13942 | 0.113 |
 | IPv6, 8 | 2.79 | 19.75 | 13974 | 0.105 |
 
-The differences between conditions are inside the spread of the five rounds
-of one condition (for example 13536 to 19602 connections per second for IPv4
-without the module), so this setup does not resolve an overhead.
+The ranges of the five rounds overlap between conditions in every column
+(for example 13536 to 19602 connections per second for IPv4 without the
+module). Most medians are no worse with a personality than without the
+module. The exception is the connection rate over IPv6, whose median is 7 to
+16 percent lower in all four conditions with the module loaded; over IPv4
+three of the four are higher. Five rounds with ranges this wide neither show
+nor exclude an overhead of that size.
 
 DTrace timed the hook functions during 40,000 connections per condition
 (`test/results/official-c687911/hooktime/`). A call took 713 to 743 ns on
