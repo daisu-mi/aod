@@ -17,8 +17,8 @@
 #define	AOD_EMU_WINDOWS	0x03
 #define	AOD_EMU_WIN2K	0x04
 #define	AOD_EMU_CISCO	0x05
-#define	AOD_EMU_LINUX	0x06	/* Linux 6.0 in nmap-os-db */
-#define	AOD_EMU_LINUX7	0x07	/* Ubuntu 26.04.1 (Linux 7.0) as measured */
+#define	AOD_EMU_LINUX	0x06	/* Linux as in nmap-os-db */
+#define	AOD_EMU_LINUX7	0x07	/* Linux as measured on RHEL 9.9 */
 #define	AOD_EMU_WIN11	0x08	/* Windows 11; agrees with nmap-os-db and a real host */
 #define	AOD_EMU_MAX	AOD_EMU_WIN11
 

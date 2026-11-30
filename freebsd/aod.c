@@ -16,7 +16,7 @@
  *        ack field of bare RST, ICMP echo reply code
  *   in:  replies to odd-flag probes, ECN stripping
  *
- * ISS translation is not here yet.
+ * Initial sequence numbers are imitated as well (see aod_isn_clock).
  *
  * Every network stack (vnet) is hooked and has its own setting, so a jail
  * with its own stack can look like one system while the host and the other
@@ -196,7 +196,7 @@ VNET_DEFINE_STATIC(int, aod_saved_ts_per_conn) = -1;	/* -1: not touched */
  * hash of the four-tuple plus a clock.  Linux adds the time in units of
  * 64 ns (net/core/secure_seq.c, seq_scale).  For Windows 11 we have no
  * source: on one source port the numbers of our guest grew by about
- * 333,700 per second, which a count every 3 microseconds gives.  Seen from
+ * 333,800 per second, which a count every 3 microseconds gives.  Seen from
  * one source port the numbers then grow as those of the real system do;
  * seen from changing ports they look random, as theirs do.
  *
@@ -357,7 +357,7 @@ aod_mix(uint32_t h)
  * The number as the imitated system builds it, a keyed hash of
  * the four-tuple plus a clock.  Linux adds the time in units of 64 ns
  * (net/core/secure_seq.c, seq_scale).  For Windows 11 we have no source: on
- * one source port the numbers of our guest grew by about 333,700 per
+ * one source port the numbers of our guest grew by about 333,800 per
  * second, which a count every 3 microseconds gives.
  */
 static uint32_t
