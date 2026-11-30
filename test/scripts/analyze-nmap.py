@@ -101,7 +101,8 @@ if len(sets) == 2 and all(s[1]["nofp"] < s[1]["n"] for s in sets):
         if A["num"][k] and B["num"][k]:
             print(f"    {k:3} {min(A['num'][k]):X}-{max(A['num'][k]):X} against {min(B['num'][k]):X}-{max(B['num'][k]):X}")
     for k in CAT:
-        tag = "" if k == "TS" else ("  same values" if set(A['cat'][k]) == set(B['cat'][k]) else "  DIFFERENT")
+        same = set(A['cat'][k]) == set(B['cat'][k])
+        tag = "  same values" if same else ("  different in these scans (TS changes from scan to scan)" if k == "TS" else "  DIFFERENT")
         print(f"    {k:3} {dict(A['cat'][k])} against {dict(B['cat'][k])}{tag}")
     nd = [t for t in FIXED if set(A["fixed"][t]) != set(B["fixed"][t])]
     print(f"  fixed tests with the same values: {len(FIXED) - len(nd)} of {len(FIXED)}" + (f"; different: {', '.join(nd)}" if nd else ""))

@@ -21,7 +21,11 @@ $T 'pkill iperf3; pkill -F /tmp/inetd-perf.pid 2>/dev/null
   daemon -f iperf3 -s; sleep 1'
 setcfg() {
 	case $1 in
-	none) $T 'kldunload aod 2>/dev/null; true' ;;
+	none)	# First switch the option off, in a connection of its own: a connection
+		# accepted while emu_isn=1 has shaped sequence numbers and stops
+		# working when the module goes away.
+		$T 'sysctl -q net.inet.tcp.emu_isn=0 >/dev/null 2>&1; true'
+		$T 'kldunload aod 2>/dev/null; true' ;;
 	*i) $T "kldstat -q -n aod.ko || kldload /root/aod/aod.ko; sysctl -q net.inet.tcp.emu_kind=${1%i} net.inet.tcp.emu_isn=1 >/dev/null" ;;
 	*) $T "kldstat -q -n aod.ko || kldload /root/aod/aod.ko; sysctl -q net.inet.tcp.emu_kind=$1 net.inet.tcp.emu_isn=0 >/dev/null" ;;
 	esac
