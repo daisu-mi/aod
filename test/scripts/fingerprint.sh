@@ -1,9 +1,8 @@
 #!/bin/sh
-# Usage: fingerprint.sh outdir [scans] [settings] [isn]
+# Usage: fingerprint.sh outdir [scans] [settings]
 #   outdir    where the outputs go (created)
 #   scans     Nmap OS-detection scans per setting and protocol (default 1)
 #   settings  personalities to measure (default "0 6 7 8")
-#   isn       0 or 1: the option net.inet.tcp.emu_isn during the run (default 0)
 #
 # For each setting of the FreeBSD guest, over IPv4 and over IPv6:
 #   1. Nmap OS detection, `scans` times (ports 22 open, 23 closed).
@@ -15,7 +14,7 @@
 # before it. environment.txt holds the tool versions and the checksums of the
 # module source and module file. summary.txt is made at the end.
 cd "$(dirname "$0")"
-out=${1:?usage: fingerprint.sh outdir [scans] [settings] [isn]}; n=${2:-1}; kinds=${3:-"0 6 7 8"}; isn=${4:-0}
+out=${1:?usage: fingerprint.sh outdir [scans] [settings]}; n=${2:-1}; kinds=${3:-"0 6 7 8"}
 mkdir -p "$out"
 T=./ssh-target.sh
 dev=aodtap0; g4=10.99.0.2; g6=fe80::5054:ff:fea0:d002
@@ -24,16 +23,15 @@ p6=$(ip -6 -o addr show dev $dev scope link | awk '{sub(/\/.*/,"",$4);print $4}'
 # p0f prints IPv6 addresses with every group written out
 g6p=$(python3 -c "import ipaddress,sys; print(':'.join(format(int(x,16),'x') for x in ipaddress.ip_address(sys.argv[1]).exploded.split(':')))" $g6)
 prev=$($T 'sysctl -n net.inet.tcp.emu_kind') || exit 1
-previsn=$($T 'sysctl -n net.inet.tcp.emu_isn') || exit 1
-rd() { $T 'echo "emu_kind $(sysctl -n net.inet.tcp.emu_kind), emu_isn $(sysctl -n net.inet.tcp.emu_isn)"'; }
+rd() { $T 'echo "emu_kind $(sysctl -n net.inet.tcp.emu_kind)"'; }
 { echo "== date"; date -u
   echo "== tools"; nmap --version | head -1; sha256sum /usr/share/nmap/nmap-os-db; p0f 2>&1 | head -1; tshark --version | head -1
   echo "== guest"; $T 'uname -r; sha256 /root/aod/aod.c /root/aod/aod.h /root/aod/aod.ko; kldstat | grep aod'
   echo "== addresses"; echo "guest $g4 $g6; prober $p4 $p6 on $dev"
-  echo "== settings before the series: emu_kind $prev, emu_isn $previsn; emu_isn during the series: $isn"; } > "$out/environment.txt" 2>&1
+  echo "== setting before the series: emu_kind $prev"; } > "$out/environment.txt" 2>&1
 
 for k in $kinds; do
-  $T "sysctl -q net.inet.tcp.emu_kind=$k net.inet.tcp.emu_isn=$isn >/dev/null" || exit 1
+  $T "sysctl -q net.inet.tcp.emu_kind=$k >/dev/null" || exit 1
   i=1; while [ $i -le $n ]; do
     { echo "# command: nmap -O -d -n -Pn -p 22,23 --osscan-guess $g4"
       echo "# setting read before the scan: $(rd)"
@@ -67,7 +65,7 @@ PY
     echo "# setting read during the capture: $s"
     python3 ja4t-any.py "$pcap"; } > "$out/kind$k-ja4t.txt" 2>&1
 done
-$T "sysctl net.inet.tcp.emu_kind=$prev net.inet.tcp.emu_isn=$previsn" >> "$out/environment.txt" 2>&1
+$T "sysctl net.inet.tcp.emu_kind=$prev" >> "$out/environment.txt" 2>&1
 
 { for k in $kinds; do
     echo "=== setting $k"

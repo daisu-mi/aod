@@ -58,6 +58,7 @@ struct aod_profile {
 	uint8_t		ipid_zero_on_syn; /* restart the IP id counter at 0 on SYN */
 	uint8_t		ipid_tcp_only;	/* count only on TCP other than SYN|ACK and RST */
 	uint8_t		ipid_jitter;	/* Linux: per-destination id with a random step, where DF is clear */
+	uint8_t		isn_clock;	/* clock of the initial sequence number: 0 the stack's own; 1 Linux (64 ns per count); 2 Windows 11 as measured (3 us per count) */
 	uint8_t		strip_ts;	/* never offer TCP timestamps on our own SYN */
 	uint8_t		refuse_ts;	/* never accept TCP timestamps offered to us */
 	uint8_t		opt_order;	/* AOD_OPT_* */

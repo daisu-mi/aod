@@ -3,7 +3,7 @@
 # Measures what the module costs, over IPv4 and over IPv6.
 # Conditions, in this order, repeated `rounds` times (default 5):
 #   none  module not loaded        0   loaded, personality off
-#   6 7 8 personality set          6i 8i  the same with emu_isn=1
+#   6 7 8 personality set
 # Per condition and protocol: iperf3 for 10 s in each direction, 5000 TCP
 # connections opened and reset (conn.py, conn6.py), 3000 pings.
 # environment.txt holds the versions and the checksums of the module files.
@@ -21,21 +21,21 @@ $T 'pkill iperf3; pkill -F /tmp/inetd-perf.pid 2>/dev/null
   daemon -f iperf3 -s; sleep 1'
 setcfg() {
 	case $1 in
-	none)	# First switch the option off, in a connection of its own: a connection
-		# accepted while emu_isn=1 has shaped sequence numbers and stops
-		# working when the module goes away.
-		$T 'sysctl -q net.inet.tcp.emu_isn=0 >/dev/null 2>&1; true'
+	none)	# First switch the personality off, in a connection of its own: a
+		# connection accepted under a Linux or Windows personality has
+		# imitated sequence numbers and stops working when the module goes
+		# away.
+		$T 'sysctl -q net.inet.tcp.emu_kind=0 >/dev/null 2>&1; true'
 		$T 'kldunload aod 2>/dev/null; true' ;;
-	*i) $T "kldstat -q -n aod.ko || kldload /root/aod/aod.ko; sysctl -q net.inet.tcp.emu_kind=${1%i} net.inet.tcp.emu_isn=1 >/dev/null" ;;
-	*) $T "kldstat -q -n aod.ko || kldload /root/aod/aod.ko; sysctl -q net.inet.tcp.emu_kind=$1 net.inet.tcp.emu_isn=0 >/dev/null" ;;
+	*) $T "kldstat -q -n aod.ko || kldload /root/aod/aod.ko; sysctl -q net.inet.tcp.emu_kind=$1 >/dev/null" ;;
 	esac
 }
 r=1
 while [ $r -le $rounds ]; do
-	for c in none 0 6 7 8 6i 8i; do
+	for c in none 0 6 7 8; do
 		setcfg $c
 		p=$out/$c-r$r
-		echo "kldstat: $($T 'kldstat -q -n aod.ko && echo loaded || echo absent'); settings: $($T 'sysctl -n net.inet.tcp.emu_kind net.inet.tcp.emu_isn 2>/dev/null | tr "\n" " "')" > $p-settings.txt
+		echo "kldstat: $($T 'kldstat -q -n aod.ko && echo loaded || echo absent'); setting: $($T 'sysctl -n net.inet.tcp.emu_kind 2>/dev/null')" > $p-settings.txt
 		$ip3 -4 -c $g4 -t 10 -J > $p-v4-toguest.json 2>&1
 		$ip3 -4 -c $g4 -t 10 -J -R > $p-v4-fromguest.json 2>&1
 		python3 conn.py 5000 > $p-v4-conn.json 2>&1

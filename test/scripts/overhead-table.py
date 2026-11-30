@@ -16,7 +16,7 @@ def fmt(x, nd=2):
 for v in ("v4", "v6"):
     print(f"== IP{v}")
     print("condition | to guest Gbit/s | from guest Gbit/s | connections/s | connect median us | connect 99% us | ping mean ms | rounds")
-    for c in ("none", "0", "6", "7", "8", "6i", "8i"):
+    for c in ("none", "0", "6", "7", "8"):
         row = [c]; n = 0
         for k in ("toguest.json", "fromguest.json"):
             g = []
