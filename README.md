@@ -66,14 +66,15 @@ Under personalities 6, 7 and 8 the module also gives accepted connections
 the initial sequence numbers of the imitated system: a keyed hash of the
 connection plus a clock (Linux: one count per 64 ns, as in its source; Windows
 11: one count per 3 microseconds, fitted to the guest we measured). One
-hundred connections from one source port:
+hundred SYN probes from one source port (growth per second: from the first
+number to the last, divided by the time between them):
 
-| | growth per second | step between two connections |
+| | growth per second | step between two SYN/ACKs |
 |---|---|---|
-| personality 7 | 15,623,659 | 2,063,459 – 2,534,419 |
-| RHEL 9.9 | 15,623,682 | 2,090,654 – 2,590,367 |
+| personality 7 | 15,623,656 | 2,063,459 – 2,534,419 |
+| RHEL 9.9 | 15,623,693 | 2,090,654 – 2,590,367 |
 | personality 8 | 333,305 | 43,660 – 54,059 |
-| Windows 11 | 333,687 | 44,538 – 62,357 |
+| Windows 11 | 333,847 | 44,538 – 62,357 |
 
 The IP ID of one hundred echo replies grew by 4 to 104 (mean 53.4) per
 reply under personality 7 and by 1 to 104 (mean 47.5) on RHEL 9.9; by exactly
