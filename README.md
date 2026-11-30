@@ -55,9 +55,10 @@ Windows 11 evaluation guest.
 Nmap finds no exact match for the real RHEL 9.9 host, and personality 7 gets
 the same non-match. Personality 6 follows the database entry instead and is
 an exact match. Pick 6 to satisfy the tool, 7 to look like that machine.
-Over IPv6 p0f prints a signature but labels every host "???": its signatures
-for these labels require flags of the IPv4 header (DF, a nonzero IP ID). The
-signature strings were compared.
+Over IPv6 p0f labels every host "???". Its signatures also apply to IPv6,
+but a segment with a nonzero flow label gets the flag `flow`, which no
+signature in its database carries, and all IPv6 handshake segments here had
+one. The signature strings were compared.
 
 ### Initial sequence numbers and IP ID
 
