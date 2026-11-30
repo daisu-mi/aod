@@ -15,7 +15,7 @@ It is a count of database entries, not a measurement of any host.
 ## Why it was made
 
 None of the 25 scans of the five legacy settings reported an exact match (see
-`../results/personalities-2001/`). One difference between the patch of 2001
+`../results/earlier/personalities-2001/`). One difference between the patch of 2001
 and the rebuilt module is certain from the code: the patch chose how the
 initial sequence number advanced, and the rebuilt module does not change
 initial sequence numbers at all. A possible explanation of the scan result,

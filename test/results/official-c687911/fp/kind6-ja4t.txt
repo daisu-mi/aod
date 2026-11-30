@@ -1,0 +1,8 @@
+# command: ja4t-any.py kind6-handshakes.pcap
+# setting read during the capture: emu_kind 6
+IPv4 10.99.0.1                  JA4T  64240_2-4-8-1-3_1460_10              ttl=64
+IPv4 10.99.0.2                  JA4TS 65160_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::8c3f:82ff:fe87:5099  JA4T  64800_2-4-8-1-3_1440_10              ttl=64
+IPv6 fe80::5054:ff:fea0:d002    JA4TS 64260_2-4-8-1-3_1440_7               ttl=64
+IPv4 10.99.0.2                  JA4T  64240_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d002    JA4T  64800_2-4-8-1-3_1440_7               ttl=64

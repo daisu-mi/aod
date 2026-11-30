@@ -1,0 +1,55 @@
+# guest: dtrace -q -s /tmp/hooktime.d   prober: 40000 connections to port 9 over IPv6
+# setting read before the run: emu_kind 8
+
+calls
+  aod_check_out    20
+  aod_check_in     26
+  aod_check_out6   40000
+  aod_check_in6    120000
+mean_ns
+  aod_check_in6    847
+  aod_check_out6   925
+  aod_check_in     2863
+  aod_check_out    4173
+distribution_ns
+
+  aod_check_in                                      
+           value  ------------- Distribution ------------- count    
+             512 |                                         0        
+            1024 |@@@@@@@@@@@                              7        
+            2048 |@@@@@@@@@@@@@@@@@@@@@@@                  15       
+            4096 |@@@@@@                                   4        
+            8192 |                                         0        
+
+  aod_check_out                                     
+           value  ------------- Distribution ------------- count    
+             512 |                                         0        
+            1024 |@@@@                                     2        
+            2048 |@@@@@@@@@@@@@@@@@@                       9        
+            4096 |@@@@@@@@@@@@@@@@                         8        
+            8192 |@@                                       1        
+           16384 |                                         0        
+
+  aod_check_out6                                    
+           value  ------------- Distribution ------------- count    
+             256 |                                         0        
+             512 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@    36547    
+            1024 |@@                                       2422     
+            2048 |@                                        900      
+            4096 |                                         113      
+            8192 |                                         18       
+           16384 |                                         0        
+
+  aod_check_in6                                     
+           value  ------------- Distribution ------------- count    
+             256 |                                         0        
+             512 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@    110423   
+            1024 |@@                                       7246     
+            2048 |@                                        1817     
+            4096 |                                         405      
+            8192 |                                         60       
+           16384 |                                         39       
+           32768 |                                         10       
+           65536 |                                         0        
+
+

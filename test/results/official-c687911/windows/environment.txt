@@ -1,0 +1,11 @@
+== date
+Mon Nov 30 06:16:02 AM UTC 2026
+== tools
+Nmap version 7.98 ( https://nmap.org )
+c81d4b9c73d73cff4a03f7bbe0caa7a9909152a431d26914fdbcfb30393fa760  /usr/share/nmap/nmap-os-db
+--- p0f 3.09b by Michal Zalewski <lcamtuf@coredump.cx> ---
+== guest: Windows 11 evaluation image; its build is on the desktop watermark (not read by this script)
+typed into the guest's Run dialog: powershell -c "1..3|%{try{(New-Object Net.Sockets.TcpClient).Connect('10.99.0.9',8099)}catch{}}"
+typed into the guest's Run dialog: powershell -c "1..40|%{try{$c=New-Object Net.Sockets.TcpClient([Net.Sockets.AddressFamily]::InterNetworkV6);$c.Connect([Net.IPAddress]::Parse('fe80::807:f9ff:fe25:a9de%'+$_),8099)}catch{}}"
+== addresses: guest 10.99.0.10 fe80::7fa0:5199:5227:d34d; prober 10.99.0.9 fe80::807:f9ff:fe25:a9de on aodtap2
+finished

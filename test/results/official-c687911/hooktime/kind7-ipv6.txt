@@ -1,0 +1,58 @@
+# guest: dtrace -q -s /tmp/hooktime.d   prober: 40000 connections to port 9 over IPv6
+# setting read before the run: emu_kind 7
+
+calls
+  aod_check_out    19
+  aod_check_in     25
+  aod_check_out6   40000
+  aod_check_in6    120000
+mean_ns
+  aod_check_in6    842
+  aod_check_out6   913
+  aod_check_in     2616
+  aod_check_out    4937
+distribution_ns
+
+  aod_check_in                                      
+           value  ------------- Distribution ------------- count    
+             256 |                                         0        
+             512 |@@                                       1        
+            1024 |@@@@@@                                   4        
+            2048 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@           19       
+            4096 |@@                                       1        
+            8192 |                                         0        
+
+  aod_check_out                                     
+           value  ------------- Distribution ------------- count    
+             512 |                                         0        
+            1024 |@@                                       1        
+            2048 |@@@@@@@@@@@                              5        
+            4096 |@@@@@@@@@@@@@@@@@@@@@@@@@                12       
+            8192 |@@                                       1        
+           16384 |                                         0        
+
+  aod_check_out6                                    
+           value  ------------- Distribution ------------- count    
+             256 |                                         0        
+             512 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@    36988    
+            1024 |@@                                       2073     
+            2048 |@                                        823      
+            4096 |                                         102      
+            8192 |                                         11       
+           16384 |                                         3        
+           32768 |                                         0        
+
+  aod_check_in6                                     
+           value  ------------- Distribution ------------- count    
+             256 |                                         0        
+             512 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@     109457   
+            1024 |@@@                                      8314     
+            2048 |@                                        1736     
+            4096 |                                         383      
+            8192 |                                         74       
+           16384 |                                         26       
+           32768 |                                         9        
+           65536 |                                         1        
+          131072 |                                         0        
+
+

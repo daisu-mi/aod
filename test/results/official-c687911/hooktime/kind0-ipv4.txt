@@ -1,0 +1,35 @@
+# guest: dtrace -q -s /tmp/hooktime.d   prober: 40000 connections to port 9 over IPv4
+# setting read before the run: emu_kind 0
+
+calls
+  aod_check_out    40019
+  aod_check_in     120025
+mean_ns
+  aod_check_out    713
+  aod_check_in     719
+distribution_ns
+
+  aod_check_out                                     
+           value  ------------- Distribution ------------- count    
+             256 |                                         0        
+             512 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@   38455    
+            1024 |@                                        891      
+            2048 |@                                        617      
+            4096 |                                         34       
+            8192 |                                         17       
+           16384 |                                         5        
+           32768 |                                         0        
+
+  aod_check_in                                      
+           value  ------------- Distribution ------------- count    
+             256 |                                         0        
+             512 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@   115487   
+            1024 |@                                        3058     
+            2048 |                                         972      
+            4096 |                                         445      
+            8192 |                                         40       
+           16384 |                                         20       
+           32768 |                                         3        
+           65536 |                                         0        
+
+

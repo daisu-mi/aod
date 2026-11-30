@@ -1,0 +1,17 @@
+== date
+Mon Nov 30 06:19:41 AM UTC 2026
+== tools
+Nmap version 7.98 ( https://nmap.org )
+c81d4b9c73d73cff4a03f7bbe0caa7a9909152a431d26914fdbcfb30393fa760  /usr/share/nmap/nmap-os-db
+--- p0f 3.09b by Michal Zalewski <lcamtuf@coredump.cx> ---
+== guest
+5.14.0-741.20.1.el9_9.x86_64
+Red Hat Enterprise Linux release 9.9 (Plow)
+0
+net.ipv4.tcp_timestamps = 1
+net.ipv4.tcp_ecn = 2
+net.ipv4.tcp_window_scaling = 1
+Mem:            1707         329        1259          14         278        1377
+== addresses
+guest 10.99.0.30 fe80::5054:ff:fea0:d032; prober 10.99.0.29 fe80::5492:85ff:fe67:e710 on aodtap4
+finished
