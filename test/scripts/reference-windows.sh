@@ -1,6 +1,6 @@
 #!/bin/sh
 # Usage: reference-windows.sh outdir [scans]
-# The same measurements as reference-ubuntu.sh, on the unmodified Windows 11
+# Measurements on the unmodified Windows 11
 # reference guest (10.99.0.10 on aodtap2; port 135 open, 23 closed): Nmap OS
 # detection over IPv4 and IPv6, and captures of handshakes read by p0f and
 # ja4t-any.py. The guest has no remote shell, so its own connections are

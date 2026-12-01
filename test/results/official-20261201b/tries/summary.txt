@@ -1,0 +1,30 @@
+=== setting 6: 200 outputs
+   152  OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+    26  OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4)
+    18  OS details: Linux 4.15 - 5.19
+     3  OS details: Linux 4.15 - 5.19, MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+     1  OS details: Linux 4.15 - 5.19, Linux 6.0
+  tries Nmap made inside one run (it measures again, up to five times, until a perfect match): 1 tries: 200 output(s)
+  SEQ, numeric fields (hex): min / median / max, n
+    SP  EE / 104 / 109, 200
+    ISR FB / 10A / 111, 200
+    GCD 1 / 1 / 2, 200
+  SEQ, other fields:
+    TI  Z:200
+    CI  Z:200
+    II  I:132, (absent):68
+    SS  (absent):200
+    TS  A:200
+=== setting 8: 200 outputs
+   200  OS details: Microsoft Windows 10 1703 or Windows 11 21H2
+  tries Nmap made inside one run (it measures again, up to five times, until a perfect match): 1 tries: 195 output(s), 2 tries: 5 output(s)
+  SEQ, numeric fields (hex): min / median / max, n
+    SP  F0 / 104 / 109, 200
+    ISR FD / 10B / 111, 200
+    GCD 1 / 1 / 2, 200
+  SEQ, other fields:
+    TI  I:199, RD:1
+    CI  I:200
+    II  I:200
+    SS  S:199, (absent):1
+    TS  A:200

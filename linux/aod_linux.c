@@ -7,7 +7,7 @@
  * port for FreeBSD 15.1 (../freebsd/aod.c).  The profile table and the option
  * handling are the same code.  Research/defensive use.  Run in an isolated VM.
  *
- * Written against Linux 7.0 (Ubuntu 26.04.1).
+ * Written against Linux 7.0.
  *
  * Two netfilter hooks per network namespace, so a container with its own
  * network namespace can look like one system while the host and the other

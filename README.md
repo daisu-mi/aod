@@ -22,9 +22,9 @@ tree of the old version were recovered later and are kept in `legacy/`.
 
 One setting, `net.inet.tcp.emu_kind`, selects the personality. The numbers in
 this section come from one run of the measurement procedure by the author on
-30 November 2026, with the FreeBSD module of this repository on a FreeBSD
+1 December 2026, with the FreeBSD module of this repository on a FreeBSD
 15.1 guest. The raw output is in
-[`test/results/official-c687911/`](test/results/official-c687911/).
+[`test/results/official-20261201b/`](test/results/official-20261201b/).
 
 | `emu_kind` | Personality | Nmap 7.98 `-O`, IPv4 | Nmap 7.98 `-6 -O` | p0f 3.09b (outbound SYN, IPv4) |
 |---|---|---|---|---|
@@ -38,9 +38,10 @@ measured fingerprint matched; Nmap prints it with a guess. It is not a
 probability. "Exact" means that Nmap printed the label without marking it as
 a guess.
 
-Personalities 7 and 8 were compared with a real host on the same kind of
-test link: Red Hat Enterprise Linux 9.9 (kernel 5.14.0-741.20.1.el9_9) and a
-Windows 11 evaluation guest.
+Personalities 7 and 8 were built after a real host and compared with it on
+the same kind of test link: Red Hat Enterprise Linux 9.9 (kernel
+5.14.0-741.20.1.el9_9) and a Windows 11 evaluation guest. Each was scanned
+once with Nmap over each protocol.
 
 | | Personality 7 and RHEL 9.9 | Personality 8 and Windows 11 |
 |---|---|---|
@@ -54,7 +55,7 @@ Windows 11 evaluation guest.
 
 Nmap finds no exact match for the real RHEL 9.9 host, and personality 7 gets
 the same non-match. Personality 6 follows the database entry instead and is
-an exact match. Pick 6 to satisfy the tool, 7 to look like that machine.
+an exact match.
 Over IPv6 p0f labels every host "???". Its signatures also apply to IPv6,
 but a segment with a nonzero flow label gets the flag `flow`, which no
 signature in its database carries, and all IPv6 handshake segments here had
@@ -63,31 +64,37 @@ one. The signature strings were compared.
 ### Initial sequence numbers and IP ID
 
 Under personalities 6, 7 and 8 the module also gives accepted connections
-the initial sequence numbers of the imitated system: a keyed hash of the
-connection plus a clock (Linux: one count per 64 ns, as in its source; Windows
-11: one count per 3 microseconds, fitted to the guest we measured). One
-hundred SYN probes from one source port (growth per second: from the first
-number to the last, divided by the time between them):
+initial sequence numbers made in the way of the imitated system: a keyed hash
+of the connection plus a clock (Linux: one count per 64 ns, as in its source;
+Windows 11: one count per 3 microseconds, a value we chose to be close to the
+growth of our guest). One hundred SYN probes from one source port:
 
-| | growth per second | step between two SYN/ACKs |
+| | growth per second, first to last | growth per second of single steps |
 |---|---|---|
-| personality 7 | 15,623,656 | 2,063,459 – 2,534,419 |
-| RHEL 9.9 | 15,623,693 | 2,090,654 – 2,590,367 |
-| personality 8 | 333,305 | 43,660 – 54,059 |
-| Windows 11 | 333,847 | 44,538 – 62,357 |
+| personality 7 | 15,623,617 | 15,620,406 – 15,626,758 |
+| RHEL 9.9 | 15,623,576 | 15,619,164 – 15,627,933 |
+| personality 8 | 333,304 | 333,242 – 333,375 |
+| Windows 11 | 378,236 | 276,061 – 4,127,600 |
 
-The IP ID of one hundred echo replies grew by 4 to 104 (mean 53.4) per
-reply under personality 7 and by 1 to 104 (mean 47.5) on RHEL 9.9; by exactly
+The first step of the Windows 11 guest was 644,566, more than ten times its
+largest other step; over its other 98 steps it grew by 338,177 per second
+(276,061 to 397,826 step by step). Personality 8 makes no such first step
+and grows evenly, so an observer who records the times can tell the two
+apart.
+
+The IP ID of one hundred echo replies grew by 3 to 104 (mean 58.4) per
+reply under personality 7 and by 2 to 104 (mean 51.5) on RHEL 9.9; by exactly
 1 under personality 8 and on Windows 11. The four figures are in
-[`test/results/official-c687911/figures/`](test/results/official-c687911/figures/).
+[`test/results/official-20261201b/figures/`](test/results/official-20261201b/figures/).
 
 ### How often Nmap settles on its first try
 
-Two hundred runs of `nmap -O` each. Personality 6: Linux 4.15 – 5.19 as an
-exact match on the first try in all 200; Nmap also listed OpenWrt 21.02
-(Linux 5.4) and MikroTik RouterOS 7.2 – 7.5 (Linux 5.6.3) in 164 runs, one of
-the two in 20, neither in 16. Personality 8: the same exact match in all 200,
-on the first try in 194 and on the second in 6. The real hosts were not
+Two hundred runs of `nmap -O` each (counts of one series). Personality 6:
+Linux 4.15 – 5.19 as an exact match on the first try in all 200; Nmap also
+listed OpenWrt 21.02 (Linux 5.4) and MikroTik RouterOS 7.2 – 7.5 (Linux
+5.6.3) in 152 runs, OpenWrt alone in 26, MikroTik alone in 3, Linux 6.0 in
+one, and nothing further in 18. Personality 8: the same exact match in all
+200, on the first try in 195 and on the second in 5. The real hosts were not
 scanned 200 times.
 
 ### The personalities of 2001
@@ -156,47 +163,55 @@ two on the IPv6 head (on Linux, netfilter hooks in each network namespace).
   stack keeps its own numbers. The module computes the number the imitated
   system would give, remembers the difference per connection, and applies it
   to every segment: sequence numbers on the way out, acknowledgment numbers
-  and SACK blocks on the way in.
+  and SACK blocks on the way in. The table holds 15,360 connections (about
+  1.9 MiB when full; `make AOD_ISN_MAX=...` builds another size). A hook sees
+  packets, not the state of the stack, so a reset or a FIN does not remove
+  an entry; it marks the connection as over, and such entries are given up
+  first when the table is full. A new SYN/ACK between the same addresses and
+  ports gets a newly computed number.
 - IPv6: the hop limit takes the place of the TTL, and the TCP handling is the
   same code, with the window values the real hosts use over IPv6. For
   personality 8: the window of a SYN/ACK is rounded to the IPv6 minimum
   segment size, an echo request with a nonzero code is answered with code 0,
   a solicited neighbor advertisement carries the override flag and the
-  link-layer address, and the acknowledgment field of a bare RST repeats its
-  sequence field. The flow label and other ICMPv6 messages are left as the
-  kernel sends them.
+  link-layer address, the acknowledgment field of a bare RST repeats its
+  sequence field, and the pointer of a parameter problem message for an
+  unrecognized next header is 40. For personalities 6 and 7: an echo request
+  with a nonzero code is answered with that code, and TCP segments, ICMPv6
+  errors and echo replies that would have flow label 0 get a label.
 
 ## Overhead
 
 Measured in a QEMU/KVM guest against the host over a virtual link; medians
-of five rounds (`test/results/official-c687911/overhead/`).
+of five rounds (`test/results/official-20261201b/overhead/`). The connection
+rate was measured with connections that were opened and reset at once.
 
-| Condition | receive Gbit/s | send Gbit/s | connections/s | ping ms |
-|---|---|---|---|---|
-| IPv4, no module | 2.67 | 19.31 | 14550 | 0.106 |
-| IPv4, loaded, off | 2.80 | 19.44 | 14393 | 0.105 |
-| IPv4, 6 | 2.76 | 19.59 | 16036 | 0.099 |
-| IPv4, 7 | 2.81 | 19.77 | 15859 | 0.104 |
-| IPv4, 8 | 2.79 | 19.60 | 15392 | 0.106 |
-| IPv6, no module | 2.73 | 19.43 | 16250 | 0.114 |
-| IPv6, loaded, off | 2.78 | 19.14 | 15098 | 0.113 |
-| IPv6, 6 | 2.76 | 19.71 | 13636 | 0.110 |
-| IPv6, 7 | 2.81 | 19.78 | 13942 | 0.113 |
-| IPv6, 8 | 2.79 | 19.75 | 13974 | 0.105 |
+| Condition | receive Gbit/s | send Gbit/s | connections/s | connect median µs | connect 99% µs | ping ms |
+|---|---|---|---|---|---|---|
+| IPv4, no module | 2.56 | 17.54 | 12079 | 55.8 | 110.2 | 0.106 |
+| IPv4, loaded, off | 2.45 | 17.47 | 13240 | 55.7 | 106.1 | 0.108 |
+| IPv4, 6 | 2.49 | 17.89 | 14590 | 50.0 | 105.9 | 0.105 |
+| IPv4, 7 | 2.69 | 18.60 | 13958 | 52.7 | 127.2 | 0.106 |
+| IPv4, 8 | 2.75 | 17.77 | 13814 | 54.1 | 105.4 | 0.105 |
+| IPv6, no module | 2.51 | 17.91 | 11397 | 63.7 | 114.9 | 0.111 |
+| IPv6, loaded, off | 2.56 | 17.87 | 14949 | 48.6 | 89.2 | 0.119 |
+| IPv6, 6 | 2.50 | 18.71 | 13058 | 53.6 | 97.2 | 0.116 |
+| IPv6, 7 | 2.71 | 17.51 | 12345 | 58.9 | 149.1 | 0.120 |
+| IPv6, 8 | 2.56 | 17.11 | 13803 | 50.6 | 147.4 | 0.115 |
 
-The ranges of the five rounds overlap between conditions in every column
-(for example 13536 to 19602 connections per second for IPv4 without the
-module). Most medians are no worse with a personality than without the
-module. The exception is the connection rate over IPv6, whose median is 7 to
-16 percent lower in all four conditions with the module loaded; over IPv4
-three of the four are higher. Five rounds with ranges this wide neither show
-nor exclude an overhead of that size.
+The medians with a personality lie on both sides of those without the
+module. The ranges of the five rounds overlap those without the module in
+every column, except that over IPv6, under personalities 6 and 8, all five
+rounds had a higher connection rate than any round without the module. In
+every round the condition without the module was measured first. These
+numbers neither show nor exclude an overhead of the module.
 
-DTrace timed the hook functions during 40,000 connections per condition
-(`test/results/official-c687911/hooktime/`). A call took 713 to 743 ns on
-average with the personality off, where the function returns at once, and
-820 to 941 ns with personality 6, 7 or 8. These times include the time taken by
-the probes themselves.
+DTrace timed the hook functions while 40,000 connections per condition were
+opened and reset at once (`test/results/official-20261201b/hooktime/`). The
+mean time of a call was 832 to 1,036 ns with the personality off and 1,057
+to 1,295 ns with personality 6, 7 or 8. These times include the time taken
+by the probes themselves; each condition was timed once. Connections that
+close with FINs were not part of these measurements.
 
 ## Limitations
 
@@ -204,12 +219,15 @@ the probes themselves.
   (or hop limit) and the IP ID are also set on later packets, but IPv4
   fragments and TSO bursts pass unchanged. Retransmission timing,
   congestion behaviour and everything above TCP remain FreeBSD's.
-- Initial sequence numbers are imitated for connections the host accepts,
-  not for those it opens, and not under the 2001 personalities. The imitated
-  numbers are as predictable as a hash plus a clock is. The clock for Windows
-  11 is fitted to one guest; the steps of the real guest varied more than
-  those of the personality. A connection accepted under personality 6, 7 or 8
-  stops working when the module is unloaded.
+- Initial sequence numbers are imitated for connections on which the host
+  sends a SYN/ACK, not for those it opens, and not under the 2001
+  personalities. The hash is a simple mixing function, not a cryptographic
+  one. The clock for Windows 11 was compared with one guest only, and that
+  guest's numbers can be told from the personality's by their timing (see
+  above). When the table of 15,360 connections is full and no entry can be
+  given up, a new connection keeps FreeBSD's own numbers. A connection
+  accepted under personality 6, 7 or 8 stops working when the module is
+  unloaded.
 - The IP IDs of TCP segments come from one counter per network stack.
 - Over IPv6, TCP is shaped only when its header follows the IPv6 header
   directly.
@@ -233,7 +251,8 @@ first.
 - D. Miyamoto, "Anti OS Fingerprinting, Revisited: A Loadable Kernel Module
   for FreeBSD and What Twenty-Five Years Changed", arXiv:2611.28651, 2026.
   <https://arxiv.org/abs/2611.28651> (covers the FreeBSD module on one
-  network stack)
+  network stack; version 2 describes the module and the measurements of this
+  repository)
 
 ## Related
 
@@ -264,6 +283,6 @@ FreeBSD 15.1 で読み込めるカーネルモジュールに作り直したも�
 - `sysctl net.inet.tcp.emu_kind=6` と `7` で Linux、`8` で Windows 11 に見せます。`0` で切ります。
 - 6 は nmap のデータベースに合わせた Linux、7 は本物の RHEL 9.9 に合わせた Linux です。
 - 7 は本物の RHEL 9.9 と、8 は本物の Windows 11 と、nmap、p0f、JA4T で同じ結果になることを、IPv4 と IPv6 で確かめています。
-- 6、7、8 では、初期シーケンス番号も、その OS の作り方になります。
-- 測定の記録は `test/results/official-c687911/` にあります。
+- 6、7、8 では、初期シーケンス番号も、その OS の作り方になります。本物の Windows 11 の番号とは、時刻を記録すれば見分けがつきます。
+- 測定の記録は `test/results/official-20261201b/` にあります(2026 年 12 月 1 日)。
 - 研究と防御のための道具です。まず仮想マシンで試してください。

@@ -1,0 +1,99 @@
+# command: nmap -6 -O -d -n -Pn -p 22,23 --osscan-guess fe80::5054:ff:fea0:d032%aodtap4
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times may be slower.
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-12-01 13:22 +0900
+--------------- Timing report ---------------
+  hostgroups: min 1, max 100000
+  rtt-timeouts: init 1000, min 100, max 10000
+  max-scan-delay: TCP 1000, UDP 1000, SCTP 1000
+  parallelism: min 0, max 0
+  max-retries: 10, host-timeout: 0
+  min-rate: 0, max-rate: 0
+---------------------------------------------
+Initiating ND Ping Scan at 13:22
+Scanning fe80::5054:ff:fea0:d032 [1 port]
+Packet capture filter (device aodtap4): icmp6 and ip6[6:1] = 58 and ip6[40:1] = 136
+Completed ND Ping Scan at 13:22, 0.04s elapsed (1 total hosts)
+Overall sending rates: 23.15 packets / s, 1666.55 bytes / s.
+Initiating SYN Stealth Scan at 13:22
+Scanning fe80::5054:ff:fea0:d032 [2 ports]
+Packet capture filter (device aodtap4): dst host fe80::5492:85ff:fe67:e710 and (icmp or icmp6 or ((tcp or udp or sctp) and (src host fe80::5054:ff:fea0:d032)))
+Discovered open port 22/tcp on fe80::5054:ff:fea0:d032
+Completed SYN Stealth Scan at 13:22, 0.01s elapsed (2 total ports)
+Overall sending rates: 280.27 packets / s, 17937.22 bytes / s.
+Starting IPv6 OS Scan...
+[FPEngine] Interface=aodtap4 BPF:dst host fe80::5492:85ff:fe67:e710 and (src host fe80::5054:ff:fea0:d032)
+IPv6 OS Scan completed.
+Nmap scan report for fe80::5054:ff:fea0:d032
+Host is up, received nd-response (0.00054s latency).
+Scanned at 2026-12-01 13:22:22 JST for 0s
+
+PORT   STATE  SERVICE REASON
+22/tcp open   ssh     syn-ack ttl 64
+23/tcp closed telnet  reset ttl 64
+MAC Address: 52:54:00:A0:D0:32 (QEMU virtual NIC)
+Device type: general purpose
+Running: Linux 4.X
+OS CPE: cpe:/o:linux:linux_kernel:4.19
+OS details: Linux 4.19
+Nmap needs more fingerprint submissions of this type. Please submit via https://nmap.org/submit/
+Add IP 0.0.0.0/8 to addrset (trie).
+Add IP 10.0.0.0/8 to addrset (trie).
+Add IP 100.64.0.0/10 to addrset (trie).
+Add IP 127.0.0.0/8 to addrset (trie).
+Add IP 169.254.0.0/16 to addrset (trie).
+Add IP 172.16.0.0/12 to addrset (trie).
+Add IP 192.0.0.0/24 to addrset (trie).
+Add IP 192.0.2.0/24 to addrset (trie).
+Add IP 192.168.0.0/16 to addrset (trie).
+Add IP 198.18.0.0/15 to addrset (trie).
+Add IP 198.51.100.0/24 to addrset (trie).
+Add IP 203.0.113.0/24 to addrset (trie).
+Add IP 240.0.0.0/4 to addrset (trie).
+Add IP 255.255.255.255/-1 to addrset (trie).
+Add IP ::1/-1 to addrset (trie).
+Add IP ::/-1 to addrset (trie).
+Add IP ::ffff:0.0.0.0/96 to addrset (trie).
+Add IP 64:ff9b:1::/48 to addrset (trie).
+Add IP 100::/64 to addrset (trie).
+Add IP 100::/64 to addrset (trie).
+Add IP 2001::/23 to addrset (trie).
+Add IP 2001:db8::/32 to addrset (trie).
+Add IP 2002::/16 to addrset (trie).
+Add IP 3fff::/20 to addrset (trie).
+Add IP 5f00::/16 to addrset (trie).
+Add IP fc00::/7 to addrset (trie).
+Add IP fe80::/10 to addrset (trie).
+TCP/IP fingerprint:
+OS:SCAN(V=7.98%E=6%D=12/1%OT=22%CT=23%CU=37949%PV=Y%DS=1%DC=D%G=Y%M=525400
+OS:%TM=6B0E4B82%P=x86_64-pc-linux-gnu)S1(P=6009c91c00280640XX{32}0016b2a0f
+OS:2b4c3689e9188ada012fb04dd610000020405a00402080ad7ab069dff{4}01030307%ST
+OS:=0.077705%RT=0.077913)S2(P=6006bd9000280640XX{32}0016b2a12ffee11a9e9188
+OS:aea012fb04dd610000020405a00402080a00c67a11ff{4}01030307%ST=0.177681%RT=
+OS:0.177841)S3(P=6003097900280640XX{32}0016b2a20a82b2929e9188afa012fb04dd6
+OS:10000020405a00101080ab0871520ff{4}01030307%ST=0.277681%RT=0.2779)S4(P=6
+OS:008362e00280640XX{32}0016b2a315edc6679e9188b0a012fb04dd610000020405a004
+OS:02080a84dcbb2eff{4}01030307%ST=0.377679%RT=0.377858)S5(P=600e7a6e002806
+OS:40XX{32}0016b2a466143c389e9188b1a012fb04dd610000020405a00402080ad29f67b
+OS:bff{4}01030307%ST=0.477682%RT=0.477865)S6(P=600ae04900240640XX{32}0016b
+OS:2a5977d91e59e9188b29012fb04dd5d0000020405a00402080a08cd3e9bff{4}%ST=0.5
+OS:77681%RT=0.577833)IE1(P=60022b7300803a40XX{32}8109f53aabcd00{122}%ST=0.
+OS:605943%RT=0.606192)IE2(P=600f57c200583a40XX{32}0401f69a00{3}38600123450
+OS:028002dXX{32}3c00010400{4}2b00010400{12}3a00010400{4}8000f6baabcd0001%S
+OS:T=0.656315%RT=0.65648)NS(P=6000{4}183affXX{32}88003bd14000{3}XX{16}%ST=
+OS:0.705602%RT=0.705769)U1(P=60051c7501643a40XX{32}01048bbf00{4}6001234501
+OS:341135XX{32}b32c943d01346f7f43{300}%ST=0.754883%RT=0.755074)TECN(P=6006
+OS:46fe00200640XX{32}0016b2a63f7007db9e9188b38052fd20dd590000020405a001010
+OS:40201030307%ST=0.80419%RT=0.80442)T4(P=600c5edc00140640XX{32}0016b2a927
+OS:6cb5a800{4}50040000dd4d0000%ST=0.951728%RT=0.951885)T5(P=60079a37001406
+OS:40XX{32}0017b2aa00{4}9e9188b750140000dd4d0000%ST=1.00101%RT=1.00114)T6(
+OS:P=600db2ae00140640XX{32}0017b2abfeed86e900{4}50040000dd4d0000%ST=1.0502
+OS:5%RT=1.05037)T7(P=6009baa200140640XX{32}0017b2ac00{4}9e9188b950140000dd
+OS:4d0000%ST=1.09947%RT=1.0996)EXTRA(FL=12345)
+
+Network Distance: 1 hop
+Final times for host: srtt: 537 rttvar: 2850  to: 100000
+
+Read from /usr/bin/../share/nmap: nmap-mac-prefixes nmap-protocols nmap-services.
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 4.41 seconds
+           Raw packets sent: 30 (2.692KB) | Rcvd: 3 (196B)

@@ -1,0 +1,301 @@
+{
+	"start":	{
+		"connected":	[{
+				"socket":	5,
+				"local_host":	"fe80::8c3f:82ff:fe87:5099",
+				"local_port":	53236,
+				"remote_host":	"fe80::5054:ff:fea0:d002",
+				"remote_port":	5201
+			}],
+		"version":	"iperf 3.20",
+		"system_info":	"Linux prober 7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026 x86_64",
+		"timestamp":	{
+			"time":	"Tue, 01 Dec 2026 04:46:06 GMT",
+			"timesecs":	1796100366,
+			"timemillisecs":	1796100366039
+		},
+		"connecting_to":	{
+			"host":	"fe80::5054:ff:fea0:d002%aodtap0",
+			"port":	5201
+		},
+		"cookie":	"pvheasip6g647r43gsonoxbuzgb4iqterx7s",
+		"tcp_mss_default":	1428,
+		"target_bitrate":	0,
+		"fq_rate":	0,
+		"sock_bufsize":	0,
+		"sndbuf_actual":	16384,
+		"rcvbuf_actual":	131072,
+		"test_start":	{
+			"protocol":	"TCP",
+			"num_streams":	1,
+			"blksize":	131072,
+			"omit":	0,
+			"duration":	10,
+			"bytes":	0,
+			"blocks":	0,
+			"reverse":	1,
+			"tos":	0,
+			"target_bitrate":	0,
+			"bidir":	0,
+			"fqrate":	0,
+			"interval":	1
+		}
+	},
+	"intervals":	[{
+			"streams":	[{
+					"socket":	5,
+					"start":	0,
+					"end":	1.001061,
+					"seconds":	1.001060962677002,
+					"bytes":	2191523840,
+					"bits_per_second":	17513609434.050884,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	0,
+				"end":	1.001061,
+				"seconds":	1.001060962677002,
+				"bytes":	2191523840,
+				"bits_per_second":	17513609434.050884,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	1.001061,
+					"end":	2.001071,
+					"seconds":	1.0000100135803223,
+					"bytes":	2301362176,
+					"bits_per_second":	18410713050.846077,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	1.001061,
+				"end":	2.001071,
+				"seconds":	1.0000100135803223,
+				"bytes":	2301362176,
+				"bits_per_second":	18410713050.846077,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	2.001071,
+					"end":	3.001068,
+					"seconds":	0.99999701976776123,
+					"bytes":	2298085376,
+					"bits_per_second":	18384737798.788288,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	2.001071,
+				"end":	3.001068,
+				"seconds":	0.99999701976776123,
+				"bytes":	2298085376,
+				"bits_per_second":	18384737798.788288,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	3.001068,
+					"end":	4.000302,
+					"seconds":	0.99923402070999146,
+					"bytes":	1935802368,
+					"bits_per_second":	15498290313.410612,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	3.001068,
+				"end":	4.000302,
+				"seconds":	0.99923402070999146,
+				"bytes":	1935802368,
+				"bits_per_second":	15498290313.410612,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	4.000302,
+					"end":	5.001041,
+					"seconds":	1.0007389783859253,
+					"bytes":	2287468544,
+					"bits_per_second":	18286235219.412907,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	4.000302,
+				"end":	5.001041,
+				"seconds":	1.0007389783859253,
+				"bytes":	2287468544,
+				"bits_per_second":	18286235219.412907,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	5.001041,
+					"end":	6.001064,
+					"seconds":	1.0000230073928833,
+					"bytes":	2284191744,
+					"bits_per_second":	18273113535.297691,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	5.001041,
+				"end":	6.001064,
+				"seconds":	1.0000230073928833,
+				"bytes":	2284191744,
+				"bits_per_second":	18273113535.297691,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	6.001064,
+					"end":	7.001049,
+					"seconds":	0.9999849796295166,
+					"bytes":	2413821952,
+					"bits_per_second":	19310865672.356754,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	6.001064,
+				"end":	7.001049,
+				"seconds":	0.9999849796295166,
+				"bytes":	2413821952,
+				"bits_per_second":	19310865672.356754,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	7.001049,
+					"end":	8.001034,
+					"seconds":	0.9999849796295166,
+					"bytes":	2375942144,
+					"bits_per_second":	19007822656.538383,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	7.001049,
+				"end":	8.001034,
+				"seconds":	0.9999849796295166,
+				"bytes":	2375942144,
+				"bits_per_second":	19007822656.538383,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	8.001034,
+					"end":	9.001054,
+					"seconds":	1.0000200271606445,
+					"bytes":	2360737792,
+					"bits_per_second":	18885524112.574741,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	8.001034,
+				"end":	9.001054,
+				"seconds":	1.0000200271606445,
+				"bytes":	2360737792,
+				"bits_per_second":	18885524112.574741,
+				"omitted":	false,
+				"sender":	false
+			}
+		}, {
+			"streams":	[{
+					"socket":	5,
+					"start":	9.001054,
+					"end":	10.001049,
+					"seconds":	0.999994993209839,
+					"bytes":	2360213504,
+					"bits_per_second":	18881802569.223328,
+					"omitted":	false,
+					"sender":	false
+				}],
+			"sum":	{
+				"start":	9.001054,
+				"end":	10.001049,
+				"seconds":	0.999994993209839,
+				"bytes":	2360213504,
+				"bits_per_second":	18881802569.223328,
+				"omitted":	false,
+				"sender":	false
+			}
+		}],
+	"end":	{
+		"streams":	[{
+				"sender":	{
+					"socket":	5,
+					"start":	0,
+					"end":	10.002866,
+					"seconds":	10.002866,
+					"bytes":	22817275904,
+					"bits_per_second":	18248590677.111942,
+					"retransmits":	0,
+					"reorder":	0,
+					"max_snd_cwnd":	0,
+					"max_snd_wnd":	0,
+					"max_rtt":	0,
+					"min_rtt":	0,
+					"mean_rtt":	0,
+					"sender":	false
+				},
+				"receiver":	{
+					"socket":	5,
+					"start":	0,
+					"end":	10.001049,
+					"seconds":	10.001049,
+					"bytes":	22809935872,
+					"bits_per_second":	18246034688.561169,
+					"sender":	false
+				}
+			}],
+		"sum_sent":	{
+			"start":	0,
+			"end":	10.002866,
+			"seconds":	10.002866,
+			"bytes":	22817275904,
+			"bits_per_second":	18248590677.111942,
+			"retransmits":	0,
+			"sender":	false
+		},
+		"sum_received":	{
+			"start":	0,
+			"end":	10.001049,
+			"seconds":	10.001049,
+			"bytes":	22809935872,
+			"bits_per_second":	18246034688.561169,
+			"sender":	false
+		},
+		"cpu_utilization_percent":	{
+			"host_total":	60.388481090004035,
+			"host_user":	2.3207113402391664,
+			"host_system":	58.067779747013624,
+			"remote_total":	76.7747408422152,
+			"remote_user":	0.12544383454250141,
+			"remote_system":	76.7043461370087
+		},
+		"sender_tcp_congestion":	"cubic",
+		"receiver_tcp_congestion":	"cubic"
+	}
+}

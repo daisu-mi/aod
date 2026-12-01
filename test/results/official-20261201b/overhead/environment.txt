@@ -1,0 +1,17 @@
+== date
+Tue Dec  1 04:37:16 AM UTC 2026
+== prober
+7.0.0-43-generic
+iperf 3.20 (cJSON 1.7.15)
+== guest
+15.1-RELEASE-p7
+SHA256 (/root/aod/aod.c) = cdcaf2a5c6bc1946d7b832b293d27348b6768f111ddea550a0ac58b55e1b188f
+SHA256 (/root/aod/aod.h) = 5fee6268d0dd7de659dc01be8be14770a1b8c0c8f65d3e29d3965c2176a0b70d
+SHA256 (/root/aod/aod.ko) = 63dd69920382a374915fbeb89c4511ccc85a040247ec940fe5273b6ac1b9d3c0
+21    1 0xffffffff82cf2000     5c00 aod.ko
+iperf 3.22 (cJSON 1.7.15)
+hw.ncpu: 8
+hw.physmem: 8549527552
+== rounds: 5; setting before the series: 0
+net.inet.tcp.emu_kind: 0 -> 0
+finished

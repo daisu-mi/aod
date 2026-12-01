@@ -74,6 +74,9 @@ struct aod_profile {
 	/* IPv6: a solicited neighbor advertisement always has the override
 	 * flag and the target link-layer address option */
 	uint8_t		na_lladdr;
+	uint8_t		pp_nexthdr;	/* IPv6: pointer of "unrecognized next header" (0 = stack's) */
+	uint8_t		echo_code6;	/* IPv6: an echo request with a code is answered with that code */
+	uint8_t		flow6;		/* IPv6: TCP segments and ICMPv6 errors never have flow label 0 */
 };
 
 #endif /* _AOD_H_ */

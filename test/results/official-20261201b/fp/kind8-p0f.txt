@@ -1,0 +1,42 @@
+# command: p0f -r kind8-handshakes.pcap   (capture: tcpdump -ni aodtap0 tcp, 20 s)
+# setting read during the capture: emu_kind 8
+[2026/12/01 13:25:34] mod=syn|cli=10.99.0.1/38852|srv=10.99.0.2/22|subj=cli|os=Linux 2.2.x-3.x|dist=0|params=generic|raw_sig=4:64+0:0:1460:mss*44,10:mss,sok,ts,nop,ws:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.1/38852|srv=10.99.0.2/22|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn+ack|cli=10.99.0.1/38852|srv=10.99.0.2/22|subj=srv|os=???|dist=0|params=none|raw_sig=4:128+0:0:1460:65535,8:mss,nop,ws,sok,ts:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.1/38852|srv=10.99.0.2/22|subj=srv|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57816|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=cli|os=???|dist=0|params=none|raw_sig=6:64+0:0:1440:mss*45,10:mss,sok,ts,nop,ws:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57816|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn+ack|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57816|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=srv|os=???|dist=0|params=none|raw_sig=6:128+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57816|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=srv|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn|cli=10.99.0.1/38856|srv=10.99.0.2/22|subj=cli|os=Linux 2.2.x-3.x|dist=0|params=generic|raw_sig=4:64+0:0:1460:mss*44,10:mss,sok,ts,nop,ws:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.1/38856|srv=10.99.0.2/22|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn+ack|cli=10.99.0.1/38856|srv=10.99.0.2/22|subj=srv|os=???|dist=0|params=none|raw_sig=4:128+0:0:1460:65535,8:mss,nop,ws,sok,ts:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.1/38856|srv=10.99.0.2/22|subj=srv|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=uptime|cli=10.99.0.1/38856|srv=10.99.0.2/22|subj=srv|uptime=48 days 10 hrs 12 min (modulo 49 days)|raw_freq=1015.87 Hz
+[2026/12/01 13:25:34] mod=syn|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57828|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=cli|os=???|dist=0|params=none|raw_sig=6:64+0:0:1440:mss*45,10:mss,sok,ts,nop,ws:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57828|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn+ack|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57828|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=srv|os=???|dist=0|params=none|raw_sig=6:128+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57828|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=srv|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=uptime|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57828|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=srv|uptime=13 days 2 hrs 52 min (modulo 55 days)|raw_freq=903.23 Hz
+[2026/12/01 13:25:34] mod=syn|cli=10.99.0.1/38864|srv=10.99.0.2/22|subj=cli|os=Linux 2.2.x-3.x|dist=0|params=generic|raw_sig=4:64+0:0:1460:mss*44,10:mss,sok,ts,nop,ws:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.1/38864|srv=10.99.0.2/22|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn+ack|cli=10.99.0.1/38864|srv=10.99.0.2/22|subj=srv|os=???|dist=0|params=none|raw_sig=4:128+0:0:1460:65535,8:mss,nop,ws,sok,ts:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.1/38864|srv=10.99.0.2/22|subj=srv|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=uptime|cli=10.99.0.1/38864|srv=10.99.0.2/22|subj=srv|uptime=48 days 10 hrs 12 min (modulo 49 days)|raw_freq=983.61 Hz
+[2026/12/01 13:25:34] mod=syn|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57834|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=cli|os=???|dist=0|params=none|raw_sig=6:64+0:0:1440:mss*45,10:mss,sok,ts,nop,ws:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57834|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn+ack|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57834|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=srv|os=???|dist=0|params=none|raw_sig=6:128+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57834|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=srv|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=uptime|cli=fe80:0:0:0:8c3f:82ff:fe87:5099/57834|srv=fe80:0:0:0:5054:ff:fea0:d002/22|subj=srv|uptime=11 days 19 hrs 23 min (modulo 49 days)|raw_freq=983.61 Hz
+[2026/12/01 13:25:34] mod=syn|cli=10.99.0.2/16575|srv=10.99.0.1/8099|subj=cli|os=Windows NT kernel|dist=0|params=generic|raw_sig=4:128+0:0:1460:mss*44,8:mss,nop,ws,nop,nop,sok:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.2/16575|srv=10.99.0.1/8099|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn|cli=fe80:0:0:0:5054:ff:fea0:d002/63403|srv=fe80:0:0:0:8c3f:82ff:fe87:5099/8099|subj=cli|os=???|dist=0|params=none|raw_sig=6:128+0:0:1440:mss*45,8:mss,nop,ws,nop,nop,sok:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:5054:ff:fea0:d002/63403|srv=fe80:0:0:0:8c3f:82ff:fe87:5099/8099|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn|cli=10.99.0.2/24534|srv=10.99.0.1/8099|subj=cli|os=Windows NT kernel|dist=0|params=generic|raw_sig=4:128+0:0:1460:mss*44,8:mss,nop,ws,nop,nop,sok:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.2/24534|srv=10.99.0.1/8099|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn|cli=fe80:0:0:0:5054:ff:fea0:d002/65443|srv=fe80:0:0:0:8c3f:82ff:fe87:5099/8099|subj=cli|os=???|dist=0|params=none|raw_sig=6:128+0:0:1440:mss*45,8:mss,nop,ws,nop,nop,sok:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:5054:ff:fea0:d002/65443|srv=fe80:0:0:0:8c3f:82ff:fe87:5099/8099|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn|cli=10.99.0.2/16463|srv=10.99.0.1/8099|subj=cli|os=Windows NT kernel|dist=0|params=generic|raw_sig=4:128+0:0:1460:mss*44,8:mss,nop,ws,nop,nop,sok:df,id+:0
+[2026/12/01 13:25:34] mod=mtu|cli=10.99.0.2/16463|srv=10.99.0.1/8099|subj=cli|link=Ethernet or modem|raw_mtu=1500
+[2026/12/01 13:25:34] mod=syn|cli=fe80:0:0:0:5054:ff:fea0:d002/41768|srv=fe80:0:0:0:8c3f:82ff:fe87:5099/8099|subj=cli|os=???|dist=0|params=none|raw_sig=6:128+0:0:1440:mss*45,8:mss,nop,ws,nop,nop,sok:flow:0
+[2026/12/01 13:25:34] mod=mtu|cli=fe80:0:0:0:5054:ff:fea0:d002/41768|srv=fe80:0:0:0:8c3f:82ff:fe87:5099/8099|subj=cli|link=Ethernet or modem|raw_mtu=1500

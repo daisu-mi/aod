@@ -1,0 +1,13 @@
+== date
+Tue Dec  1 04:28:02 AM UTC 2026
+Nmap version 7.98 ( https://nmap.org )
+c81d4b9c73d73cff4a03f7bbe0caa7a9909152a431d26914fdbcfb30393fa760  /usr/share/nmap/nmap-os-db
+== guest
+15.1-RELEASE-p7
+SHA256 (/root/aod/aod.c) = cdcaf2a5c6bc1946d7b832b293d27348b6768f111ddea550a0ac58b55e1b188f
+SHA256 (/root/aod/aod.h) = 5fee6268d0dd7de659dc01be8be14770a1b8c0c8f65d3e29d3965c2176a0b70d
+SHA256 (/root/aod/aod.ko) = 63dd69920382a374915fbeb89c4511ccc85a040247ec940fe5273b6ac1b9d3c0
+21    1 0xffffffff82cf2000     5c00 aod.ko
+== scans per setting: 200; settings: 6 8; setting before the series: 0
+net.inet.tcp.emu_kind: 8 -> 0
+finished

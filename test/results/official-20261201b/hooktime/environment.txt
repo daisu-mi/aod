@@ -1,0 +1,32 @@
+Tue Dec  1 05:06:11 AM UTC 2026
+15.1-RELEASE-p7
+SHA256 (/root/aod/aod.c) = cdcaf2a5c6bc1946d7b832b293d27348b6768f111ddea550a0ac58b55e1b188f
+SHA256 (/root/aod/aod.h) = 5fee6268d0dd7de659dc01be8be14770a1b8c0c8f65d3e29d3965c2176a0b70d
+SHA256 (/root/aod/aod.ko) = 63dd69920382a374915fbeb89c4511ccc85a040247ec940fe5273b6ac1b9d3c0
+21    1 0xffffffff82cf2000     5c00 aod.ko
+setting before the series: 0
+connections per condition: 40000
+/* Time spent in the four packet hooks of aod.ko, per call. */
+fbt:aod:aod_check_in:entry, fbt:aod:aod_check_out:entry,
+fbt:aod:aod_check_in6:entry, fbt:aod:aod_check_out6:entry
+{ self->ts = timestamp; }
+
+fbt:aod:aod_check_in:return, fbt:aod:aod_check_out:return,
+fbt:aod:aod_check_in6:return, fbt:aod:aod_check_out6:return
+/self->ts/
+{
+	this->d = timestamp - self->ts;
+	@calls[probefunc] = count();
+	@mean_ns[probefunc] = avg(this->d);
+	@dist_ns[probefunc] = quantize(this->d);
+	self->ts = 0;
+}
+
+END
+{
+	printf("calls\n"); printa("  %-16s %@d\n", @calls);
+	printf("mean_ns\n"); printa("  %-16s %@d\n", @mean_ns);
+	printf("distribution_ns\n"); printa(@dist_ns);
+}
+net.inet.tcp.emu_kind: 8 -> 0
+finished

@@ -1,0 +1,214 @@
+=== 2026-12-01 13:16:31 1 Windows 11: starting the guest
+=== 2026-12-01 13:18:33 1 Windows 11: fingerprint
+Nmap IPv4 (1 scans):
+      1 OS details: Microsoft Windows 10 1703 or Windows 11 21H2
+Nmap IPv6 (1 scans):
+      1 OS details: Microsoft Windows Vista, Windows 7 SP1, Windows Server 2008 R2 or Windows 8.1
+p0f, SYN of the guest:
+     15 10.99.0.10 os=Windows NT kernel|raw_sig=4:128+0:0:1460:mss*44,8:mss,nop,ws,nop,nop,sok:df,id+:0
+      5 fe80:0:0:0:7fa0:5199:5227:d34d os=???|raw_sig=6:128+0:0:1440:mss*45,8:mss,nop,ws,nop,nop,sok:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.10 os=???|raw_sig=4:128+0:0:1460:65535,8:mss,nop,ws,sok,ts:df,id+:0
+      3 fe80:0:0:0:7fa0:5199:5227:d34d os=???|raw_sig=6:128+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.10                 JA4T  64240_2-1-3-1-1-4_1460_8             ttl=128
+IPv4 10.99.0.10                 JA4TS 65535_2-1-3-4-8_1460_8               ttl=128
+IPv6 fe80::7fa0:5199:5227:d34d  JA4T  64800_2-1-3-1-1-4_1440_8             ttl=128
+IPv6 fe80::7fa0:5199:5227:d34d  JA4TS 65535_2-1-3-4-8_1440_8               ttl=128
+=== 2026-12-01 13:21:07 1 Windows 11: sequence numbers
+ 101 test/out/official-20261201b/iss/windows-ports.csv
+ 101 test/out/official-20261201b/iss/windows-fixed.csv
+ 202 total
+=== 2026-12-01 13:21:36 1 Windows 11: IP ID
+ 101 test/out/official-20261201b/ipid/windows-ipid-synack.csv
+ 101 test/out/official-20261201b/ipid/windows-ipid-rst.csv
+ 101 test/out/official-20261201b/ipid/windows-ipid-echo.csv
+ 303 total
+=== 2026-12-01 13:22:09 2 RHEL 9: fingerprint
+Nmap IPv4 (1 scans):
+      1 Aggressive OS guesses: Linux 5.4 - 5.10 (97%), OpenWrt 21.02 (Linux 5.4) (97%), MikroTik RouterOS 7.2 - 7.5 (L
+      1 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.30 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,7:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d032 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.30 os=???|raw_sig=4:64+0:0:1460:mss*45,7:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d032 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.30                 JA4TS 65160_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d032    JA4TS 64260_2-4-8-1-3_1440_7               ttl=64
+IPv4 10.99.0.30                 JA4T  64240_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d032    JA4T  64800_2-4-8-1-3_1440_7               ttl=64
+=== 2026-12-01 13:22:47 2 RHEL 9: sequence numbers
+ 101 test/out/official-20261201b/iss/rhel-ports.csv
+ 101 test/out/official-20261201b/iss/rhel-fixed.csv
+ 202 total
+=== 2026-12-01 13:23:16 2 RHEL 9: IP ID
+ 101 test/out/official-20261201b/ipid/rhel-ipid-synack.csv
+ 101 test/out/official-20261201b/ipid/rhel-ipid-rst.csv
+ 101 test/out/official-20261201b/ipid/rhel-ipid-echo.csv
+ 303 total
+=== 2026-12-01 13:23:49 3 FreeBSD guest, settings 0 6 7 8
+=== setting 0
+Nmap IPv4 (1 scans):
+      1 Aggressive OS guesses: Android 4.0.1 - 4.0.4 (Linux 3.0) (93%), FreeBSD 12.0-RELEASE - 13.0-RELEASE (92%), Fre
+      1 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+Nmap IPv6 (1 scans):
+      1 No OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+      1 Running (JUST GUESSING): FreeBSD 12.X (91%)
+p0f, SYN of the guest:
+      3 10.99.0.2 os=FreeBSD fuzzy|raw_sig=4:64+0:0:1460:65535,8:mss,nop,ws,sok,ts:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d002 os=???|raw_sig=6:64+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.2 os=???|raw_sig=4:64+0:0:1460:65535,8:mss,nop,ws,sok,ts:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d002 os=???|raw_sig=6:64+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.2                  JA4TS 65535_2-1-3-4-8_1460_8               ttl=64
+IPv6 fe80::5054:ff:fea0:d002    JA4TS 65535_2-1-3-4-8_1440_8               ttl=64
+IPv4 10.99.0.2                  JA4T  65535_2-1-3-4-8_1460_8               ttl=64
+IPv6 fe80::5054:ff:fea0:d002    JA4T  65535_2-1-3-4-8_1440_8               ttl=64
+=== setting 6
+Nmap IPv4 (1 scans):
+      1 OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.2 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,7:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d002 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.2 os=???|raw_sig=4:64+0:0:1460:mss*45,7:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d002 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.2                  JA4TS 65160_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d002    JA4TS 64260_2-4-8-1-3_1440_7               ttl=64
+IPv4 10.99.0.2                  JA4T  64240_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d002    JA4T  64800_2-4-8-1-3_1440_7               ttl=64
+=== setting 7
+Nmap IPv4 (1 scans):
+      1 Aggressive OS guesses: Linux 5.4 - 5.10 (97%), OpenWrt 21.02 (Linux 5.4) (97%), MikroTik RouterOS 7.2 - 7.5 (L
+      1 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.2 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,7:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d002 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.2 os=???|raw_sig=4:64+0:0:1460:mss*45,7:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d002 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.2                  JA4TS 65160_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d002    JA4TS 64260_2-4-8-1-3_1440_7               ttl=64
+IPv4 10.99.0.2                  JA4T  64240_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d002    JA4T  64800_2-4-8-1-3_1440_7               ttl=64
+=== setting 8
+Nmap IPv4 (1 scans):
+      1 OS details: Microsoft Windows 10 1703 or Windows 11 21H2
+Nmap IPv6 (1 scans):
+      1 OS details: Microsoft Windows Vista, Windows 7 SP1, Windows Server 2008 R2 or Windows 8.1
+p0f, SYN of the guest:
+      3 10.99.0.2 os=Windows NT kernel|raw_sig=4:128+0:0:1460:mss*44,8:mss,nop,ws,nop,nop,sok:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d002 os=???|raw_sig=6:128+0:0:1440:mss*45,8:mss,nop,ws,nop,nop,sok:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.2 os=???|raw_sig=4:128+0:0:1460:65535,8:mss,nop,ws,sok,ts:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d002 os=???|raw_sig=6:128+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.2                  JA4TS 65535_2-1-3-4-8_1460_8               ttl=128
+IPv6 fe80::5054:ff:fea0:d002    JA4TS 65535_2-1-3-4-8_1440_8               ttl=128
+IPv4 10.99.0.2                  JA4T  64240_2-1-3-1-1-4_1460_8             ttl=128
+IPv6 fe80::5054:ff:fea0:d002    JA4T  64800_2-1-3-1-1-4_1440_8             ttl=128
+=== 2026-12-01 13:25:53 4 sequence numbers and IP ID of the FreeBSD guest under personalities 7 and 8
+ 101 test/out/official-20261201b/iss/setting7-ports.csv
+ 101 test/out/official-20261201b/iss/setting7-fixed.csv
+ 202 total
+ 101 test/out/official-20261201b/ipid/setting7-ipid-synack.csv
+ 101 test/out/official-20261201b/ipid/setting7-ipid-rst.csv
+ 101 test/out/official-20261201b/ipid/setting7-ipid-echo.csv
+ 303 total
+ 101 test/out/official-20261201b/iss/setting8-ports.csv
+ 101 test/out/official-20261201b/iss/setting8-fixed.csv
+ 202 total
+ 101 test/out/official-20261201b/ipid/setting8-ipid-synack.csv
+ 101 test/out/official-20261201b/ipid/setting8-ipid-rst.csv
+ 101 test/out/official-20261201b/ipid/setting8-ipid-echo.csv
+ 303 total
+test/out/official-20261201b/figures/iss-linux.png
+test/out/official-20261201b/figures/iss-windows.png
+test/out/official-20261201b/figures/id-linux.png
+test/out/official-20261201b/figures/id-windows.png
+=== 2026-12-01 13:28:02 5 first-try count
+=== setting 6: 200 outputs
+   152  OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+    26  OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4)
+    18  OS details: Linux 4.15 - 5.19
+     3  OS details: Linux 4.15 - 5.19, MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+     1  OS details: Linux 4.15 - 5.19, Linux 6.0
+  tries Nmap made inside one run (it measures again, up to five times, until a perfect match): 1 tries: 200 output(s)
+  SEQ, numeric fields (hex): min / median / max, n
+    SP  EE / 104 / 109, 200
+    ISR FB / 10A / 111, 200
+    GCD 1 / 1 / 2, 200
+  SEQ, other fields:
+    TI  Z:200
+    CI  Z:200
+    II  I:132, (absent):68
+    SS  (absent):200
+    TS  A:200
+=== setting 8: 200 outputs
+   200  OS details: Microsoft Windows 10 1703 or Windows 11 21H2
+  tries Nmap made inside one run (it measures again, up to five times, until a perfect match): 1 tries: 195 output(s), 2 tries: 5 output(s)
+  SEQ, numeric fields (hex): min / median / max, n
+    SP  F0 / 104 / 109, 200
+    ISR FD / 10B / 111, 200
+    GCD 1 / 1 / 2, 200
+  SEQ, other fields:
+    TI  I:199, RD:1
+    CI  I:200
+    II  I:200
+    SS  S:199, (absent):1
+    TS  A:200
+=== 2026-12-01 13:37:16 6 overhead
+round 1 condition none done
+round 1 condition 0 done
+round 1 condition 6 done
+round 1 condition 7 done
+round 1 condition 8 done
+round 2 condition none done
+round 2 condition 0 done
+round 2 condition 6 done
+round 2 condition 7 done
+round 2 condition 8 done
+round 3 condition none done
+round 3 condition 0 done
+round 3 condition 6 done
+round 3 condition 7 done
+round 3 condition 8 done
+round 4 condition none done
+round 4 condition 0 done
+round 4 condition 6 done
+round 4 condition 7 done
+round 4 condition 8 done
+round 5 condition none done
+round 5 condition 0 done
+round 5 condition 6 done
+round 5 condition 7 done
+round 5 condition 8 done
+== IPv4
+condition | to guest Gbit/s | from guest Gbit/s | connections/s | connect median us | connect 99% us | ping mean ms | rounds
+none | 2.56 (2.44-2.69) | 17.54 (15.55-18.12) | 12079 (10858-14687) | 55.8 (47.1-60.8) | 110.2 (97.2-140.9) | 0.106 (0.090-0.110) | 5
+0 | 2.45 (2.16-2.70) | 17.47 (15.90-18.26) | 13240 (8964-19087) | 55.7 (37.9-78.4) | 106.1 (69.3-158.7) | 0.108 (0.099-0.114) | 5
+6 | 2.49 (2.33-2.56) | 17.89 (16.22-18.46) | 14590 (8386-15970) | 50.0 (45.8-81.8) | 105.9 (80.8-179.3) | 0.105 (0.094-0.112) | 5
+7 | 2.69 (2.58-2.81) | 18.60 (17.88-18.99) | 13958 (10950-16374) | 52.7 (42.8-64.7) | 127.2 (72.7-241.6) | 0.106 (0.095-0.116) | 5
+8 | 2.75 (2.40-2.85) | 17.77 (14.39-19.27) | 13814 (10458-15791) | 54.1 (47.7-65.7) | 105.4 (83.2-124.8) | 0.105 (0.095-0.116) | 5
+== IPv6
+condition | to guest Gbit/s | from guest Gbit/s | connections/s | connect median us | connect 99% us | ping mean ms | rounds
+none | 2.51 (2.23-2.65) | 17.91 (14.28-18.71) | 11397 (10507-11837) | 63.7 (60.0-66.1) | 114.9 (101.4-125.4) | 0.111 (0.091-0.113) | 5
+0 | 2.56 (2.35-2.69) | 17.87 (15.25-17.94) | 14949 (10762-15722) | 48.6 (46.2-64.1) | 89.2 (80.4-169.6) | 0.119 (0.104-0.122) | 5
+6 | 2.50 (2.40-2.55) | 18.71 (17.05-19.10) | 13058 (12568-15821) | 53.6 (48.7-59.5) | 97.2 (74.8-111.8) | 0.116 (0.113-0.143) | 5
+7 | 2.71 (2.30-2.78) | 17.51 (14.51-19.00) | 12345 (9464-13524) | 58.9 (52.3-73.9) | 149.1 (112.0-209.7) | 0.120 (0.112-0.157) | 5
+8 | 2.56 (2.35-2.62) | 17.11 (13.98-18.41) | 13803 (12804-14806) | 50.6 (44.9-54.5) | 147.4 (98.6-152.6) | 0.115 (0.113-0.124) | 5
+=== 2026-12-01 14:06:10 7 hook timing
+=== 2026-12-01 14:07:47 comparison
+written: test/out/official-20261201b/compare.txt
+=== 2026-12-01 14:07:47 finished

@@ -1,10 +1,11 @@
 # Measurements
 
-## `results/official-c687911/`
+## `results/official-20261201b/`
 
-One run of `scripts/run-all.sh` by the author on 30 November 2026, with the
-FreeBSD module of commit `c687911` (the source and module hashes are in each
-`environment.txt`). The tables and figures of the README come from it.
+One run of `scripts/run-all.sh` by the author on 1 December 2026, with the
+FreeBSD module of this repository (the source and module hashes are in each
+`environment.txt`). The tables and figures of the README, and of version 2 of
+the arXiv report, come from it.
 
 | Directory | Contents |
 |---|---|
@@ -24,8 +25,9 @@ path of the working directory is removed; nothing else was changed.
 
 ## `results/earlier/`
 
-Output of earlier builds of the modules, kept as it was recorded. The run
-above replaces it for settings 0, 6, 7 and 8. It also holds scans of the
+Output of earlier builds of the modules, kept as it was recorded
+(`official-c687911/` is the run of 30 November 2026 with commit `c687911`).
+The run above replaces it for settings 0, 6, 7 and 8. It also holds scans of the
 2001 personalities, of jails and of the Linux module.
 
 ## `scripts/`
