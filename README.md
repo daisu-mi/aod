@@ -14,7 +14,7 @@ tree of the old version were recovered later and are kept in `legacy/`.
 | `freebsd/jail/` | Giving each jail its own personality |
 | `linux/` | The module for Linux (netfilter hooks; written against Linux 7.0) |
 | `linux/lxc/` | Giving each container its own personality |
-| `common/` | The personality definitions shared by both modules |
+| `common/` | The personality definitions of the FreeBSD module (`linux/aod.h` holds the same personalities and fields for the Linux module) |
 | `test/` | The scripts used for the measurements (`scripts/`) and their raw output (`results/`) |
 | `legacy/` | The 2001 patch for FreeBSD 4.3, its source tree, and the WIT2001 paper and slides |
 
@@ -144,9 +144,15 @@ While a personality is active the module changes `tcp_timestamps` and
 `tcp_ecn` of the namespace, and puts them back afterwards. The setting is kept
 per network namespace; see [`linux/lxc/`](linux/lxc/) for containers.
 
-The Linux module shares the personality table, but it does not imitate
-initial sequence numbers or the IP ID of ICMP replies, and it was not part of
-the run described above.
+The Linux module shares the personality table. It was measured on
+1 December 2026 in the same way as the FreeBSD module, with
+`test/scripts/run-all-linux.sh`; the records are in
+`test/results/official-20261202-linux/`. Scans of two FreeBSD jails, of a Linux
+network namespace and of an LXC container, each with a setting of its own, are
+in `test/results/official-20261202-jails/`,
+`test/results/official-20261202-linux/netns/` and
+`test/results/official-20261202-lxc/`. The tables above are those of the
+FreeBSD module.
 
 ## How it works
 
@@ -285,4 +291,5 @@ FreeBSD 15.1 で読み込めるカーネルモジュールに作り直したも�
 - 7 は本物の RHEL 9.9 と、8 は本物の Windows 11 と、nmap、p0f、JA4T で同じ結果になることを、IPv4 と IPv6 で確かめています。
 - 6、7、8 では、初期シーケンス番号も、その OS の作り方になります。本物の Windows 11 の番号とは、時刻を記録すれば見分けがつきます。
 - 測定の記録は `test/results/official-20261201b/` にあります(2026 年 12 月 1 日)。
+- Linux 用のモジュールの測定の記録は `test/results/official-20261202-linux/`、jail ごと、コンテナごとの走査の記録は `official-20261202-jails/` と `official-20261202-lxc/` にあります。
 - 研究と防御のための道具です。まず仮想マシンで試してください。

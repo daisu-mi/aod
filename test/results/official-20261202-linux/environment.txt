@@ -1,0 +1,130 @@
+== date
+Tue Dec  1 10:56:28 AM UTC 2026
+== command: ./run-all-linux.sh test/out/official-20261202-linux
+== source here
+ 1673 ../linux/aod_linux.c
+   83 ../linux/aod.h
+ 1756 total
+== tools
+Nmap version 7.98 ( https://nmap.org )
+--- p0f 3.09b by Michal Zalewski <lcamtuf@coredump.cx> ---
+TShark (Wireshark) 4.6.4.
+== guest
+Linux aod-linux-v6 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+Ubuntu 26.04.1 LTS
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+tx-checksumming: on
+tcp-segmentation-offload: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+== modules loaded on the guest at the start (lsmod)
+Module                  Size  Used by
+qrtr                   53248  2
+nfnetlink              20480  1
+cfg80211             1564672  0
+isofs                  61440  0
+binfmt_misc            24576  1
+nls_iso8859_1          12288  1
+intel_rapl_msr         20480  0
+intel_rapl_common      57344  1 intel_rapl_msr
+intel_uncore_frequency_common    20480  0
+skx_edac_common        28672  0
+nfit                   81920  1 skx_edac_common
+kvm_intel             552960  0
+ppdev                  24576  0
+kvm                  1531904  1 kvm_intel
+irqbypass              16384  1 kvm
+rapl                   20480  0
+vga16fb                36864  0
+i2c_piix4              36864  0
+i2c_smbus              20480  1 i2c_piix4
+vgastate               20480  1 vga16fb
+bochs                  24576  0
+parport_pc             53248  0
+parport                81920  2 parport_pc,ppdev
+input_leds             12288  0
+joydev                 32768  0
+mac_hid                12288  0
+sch_fq_codel           28672  1
+dm_multipath           45056  0
+efi_pstore             12288  0
+vmw_vsock_virtio_transport    20480  0
+vmw_vsock_virtio_transport_common    61440  1 vmw_vsock_virtio_transport
+vsock                  73728  2 vmw_vsock_virtio_transport_common,vmw_vsock_virtio_transport
+ghash_clmulni_intel    12288  0
+psmouse               225280  0
+floppy                143360  0
+serio_raw              20480  0
+pata_acpi              12288  0
+msr                    12288  0
+dmi_sysfs              28672  0
+qemu_fw_cfg            24576  0
+virtiofs               40960  0
+autofs4                61440  2
+aesni_intel            98304  0
+== build and load (build-linux2.sh load)
+# command (guest): make clean; make W=1   in ~/aod-parity/linux, kernel 7.0.0-44-generic
+compiler messages about the source: 0 lines
+file srcversion 1982FD7F61DC9E5C7A3FDED
+aod_linux              32768  0
+loaded srcversion 1982FD7F61DC9E5C7A3FDED
+net.ipv4.tcp_emu_kind = 0
+build-linux2.sh exit 0
+== reference: test/out/official-20261201b
+== modules loaded on the guest just before the overhead stage (lsmod)
+Tue Dec  1 11:17:26 AM UTC 2026
+Module                  Size  Used by
+tcp_diag               20480  0
+inet_diag              24576  1 tcp_diag
+macvlan                36864  0
+aod_linux              32768  0
+qrtr                   53248  2
+nfnetlink              20480  1
+cfg80211             1564672  0
+isofs                  61440  0
+binfmt_misc            24576  1
+nls_iso8859_1          12288  1
+intel_rapl_msr         20480  0
+intel_rapl_common      57344  1 intel_rapl_msr
+intel_uncore_frequency_common    20480  0
+skx_edac_common        28672  0
+nfit                   81920  1 skx_edac_common
+kvm_intel             552960  0
+ppdev                  24576  0
+kvm                  1531904  1 kvm_intel
+irqbypass              16384  1 kvm
+rapl                   20480  0
+vga16fb                36864  0
+i2c_piix4              36864  0
+i2c_smbus              20480  1 i2c_piix4
+vgastate               20480  1 vga16fb
+bochs                  24576  0
+parport_pc             53248  0
+parport                81920  2 parport_pc,ppdev
+input_leds             12288  0
+joydev                 32768  0
+mac_hid                12288  0
+sch_fq_codel           28672  1
+dm_multipath           45056  0
+efi_pstore             12288  0
+vmw_vsock_virtio_transport    20480  0
+vmw_vsock_virtio_transport_common    61440  1 vmw_vsock_virtio_transport
+vsock                  73728  2 vmw_vsock_virtio_transport_common,vmw_vsock_virtio_transport
+ghash_clmulni_intel    12288  0
+psmouse               225280  0
+floppy                143360  0
+serio_raw              20480  0
+pata_acpi              12288  0
+msr                    12288  0
+dmi_sysfs              28672  0
+qemu_fw_cfg            24576  0
+virtiofs               40960  0
+autofs4                61440  2
+aesni_intel            98304  0
+== at the end
+Tue Dec  1 11:45:01 AM UTC 2026
+aod_linux              32768  0
+net.ipv4.tcp_emu_kind = 0
+3
+(the last number: lines of the kernel log of the guest that name an error)
+finished

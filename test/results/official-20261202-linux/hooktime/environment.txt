@@ -1,0 +1,61 @@
+Tue Dec  1 11:40:08 AM UTC 2026
+7.0.0-44-generic
+aod_linux              32768  0
+bpftrace v0.25.0
+setting before the series: 0
+connections per condition: 40000
+/*
+ * Time spent in the packet hooks of aod_linux.ko, per call (bpftrace, in
+ * place of the DTrace script hooktime.d of the FreeBSD measurement).
+ * The FreeBSD module has four hooks.  This module has seven: on the way in
+ * a packet passes aod_hook_pre (sequence numbers) and then aod_hook_in
+ * (replies); over IPv6 a packet on the way out passes aod_hook_out6 and
+ * then aod_hook_post6 (neighbor advertisements).
+ */
+kprobe:aod_hook_out   { @t_out[tid] = nsecs; }
+kprobe:aod_hook_pre   { @t_pre[tid] = nsecs; }
+kprobe:aod_hook_in    { @t_in[tid] = nsecs; }
+kprobe:aod_hook_out6  { @t_out6[tid] = nsecs; }
+kprobe:aod_hook_pre6  { @t_pre6[tid] = nsecs; }
+kprobe:aod_hook_in6   { @t_in6[tid] = nsecs; }
+kprobe:aod_hook_post6 { @t_post6[tid] = nsecs; }
+
+kretprobe:aod_hook_out /@t_out[tid]/ {
+	$d = nsecs - @t_out[tid]; delete(@t_out[tid]);
+	@calls["aod_hook_out"] = count(); @mean_ns["aod_hook_out"] = avg($d); @dist_ns["aod_hook_out"] = hist($d);
+}
+kretprobe:aod_hook_pre /@t_pre[tid]/ {
+	$d = nsecs - @t_pre[tid]; delete(@t_pre[tid]);
+	@calls["aod_hook_pre"] = count(); @mean_ns["aod_hook_pre"] = avg($d); @dist_ns["aod_hook_pre"] = hist($d);
+}
+kretprobe:aod_hook_in /@t_in[tid]/ {
+	$d = nsecs - @t_in[tid]; delete(@t_in[tid]);
+	@calls["aod_hook_in"] = count(); @mean_ns["aod_hook_in"] = avg($d); @dist_ns["aod_hook_in"] = hist($d);
+}
+kretprobe:aod_hook_out6 /@t_out6[tid]/ {
+	$d = nsecs - @t_out6[tid]; delete(@t_out6[tid]);
+	@calls["aod_hook_out6"] = count(); @mean_ns["aod_hook_out6"] = avg($d); @dist_ns["aod_hook_out6"] = hist($d);
+}
+kretprobe:aod_hook_pre6 /@t_pre6[tid]/ {
+	$d = nsecs - @t_pre6[tid]; delete(@t_pre6[tid]);
+	@calls["aod_hook_pre6"] = count(); @mean_ns["aod_hook_pre6"] = avg($d); @dist_ns["aod_hook_pre6"] = hist($d);
+}
+kretprobe:aod_hook_in6 /@t_in6[tid]/ {
+	$d = nsecs - @t_in6[tid]; delete(@t_in6[tid]);
+	@calls["aod_hook_in6"] = count(); @mean_ns["aod_hook_in6"] = avg($d); @dist_ns["aod_hook_in6"] = hist($d);
+}
+kretprobe:aod_hook_post6 /@t_post6[tid]/ {
+	$d = nsecs - @t_post6[tid]; delete(@t_post6[tid]);
+	@calls["aod_hook_post6"] = count(); @mean_ns["aod_hook_post6"] = avg($d); @dist_ns["aod_hook_post6"] = hist($d);
+}
+
+END
+{
+	clear(@t_out); clear(@t_pre); clear(@t_in); clear(@t_out6); clear(@t_pre6); clear(@t_in6); clear(@t_post6);
+	printf("calls\n"); print(@calls);
+	printf("mean_ns\n"); print(@mean_ns);
+	printf("distribution_ns\n"); print(@dist_ns);
+	clear(@calls); clear(@mean_ns); clear(@dist_ns);
+}
+net.ipv4.tcp_emu_kind = 0
+finished

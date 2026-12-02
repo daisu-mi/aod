@@ -1,0 +1,33 @@
+== date
+Tue Dec  1 07:47:33 PM UTC 2026
+== command: ./rescan-lxc-linux.sh test/out/official-20261202-lxc
+== nmap
+Nmap version 7.98 ( https://nmap.org )
+== guest
+7.0.0-44-generic
+aod_linux              32768  0
+loaded srcversion 1982FD7F61DC9E5C7A3FDED, file srcversion 1982FD7F61DC9E5C7A3FDED
+6.0.6
+# Template used to create this container: /usr/share/lxc/templates/lxc-download
+# Parameters passed to the template: -d ubuntu -r noble -a amd64
+# For additional config options, please look at lxc.container.conf(5)
+
+# Uncomment the following line to support nesting containers:
+#lxc.include = /usr/share/lxc/config/nesting.conf
+# (Be aware this has security implications)
+
+
+# Distribution configuration
+lxc.include = /usr/share/lxc/config/common.conf
+lxc.include = /usr/share/lxc/config/userns.conf
+lxc.arch = linux64
+
+# Container specific configuration
+lxc.include = /etc/lxc/default.conf
+lxc.idmap = u 0 100000 65536
+lxc.idmap = g 0 100000 65536
+lxc.rootfs.path = dir:/var/lib/lxc/hp/rootfs
+lxc.uts.name = hp
+
+# Network configuration
+== setting of the host before the series: emu_kind 0; container before the series: STOPPED

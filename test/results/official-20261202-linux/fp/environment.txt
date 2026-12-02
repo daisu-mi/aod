@@ -1,0 +1,15 @@
+== date
+Tue Dec  1 10:56:36 AM UTC 2026
+== tools
+Nmap version 7.98 ( https://nmap.org )
+--- p0f 3.09b by Michal Zalewski <lcamtuf@coredump.cx> ---
+TShark (Wireshark) 4.6.4.
+== guest
+7.0.0-44-generic
+aod_linux              32768  0
+loaded srcversion 1982FD7F61DC9E5C7A3FDED, file srcversion 1982FD7F61DC9E5C7A3FDED
+== addresses
+guest 10.99.0.22 fe80::5054:ff:fea0:d022; prober 10.99.0.21 fe80::3821:14ff:fe3e:4721 on aodtap3
+== setting before the series: emu_kind 0
+net.ipv4.tcp_emu_kind = 0
+finished

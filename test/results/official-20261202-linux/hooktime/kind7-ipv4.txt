@@ -1,0 +1,41 @@
+# guest: bpftrace -q /tmp/aod-hook/hooktime-linux.bt   prober: 40000 connections to port 9 over IPv4
+# setting read before the run: emu_kind 7
+calls
+@calls[aod_hook_out]: 40019
+@calls[aod_hook_pre]: 120025
+@calls[aod_hook_in]: 120025
+mean_ns
+@mean_ns[aod_hook_in]: 351
+@mean_ns[aod_hook_pre]: 460
+@mean_ns[aod_hook_out]: 685
+distribution_ns
+@dist_ns[aod_hook_out]:
+[512, 1K)          39023 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1K, 2K)             908 |@                                                   |
+[2K, 4K)              27 |                                                    |
+[4K, 8K)              48 |                                                    |
+[8K, 16K)              9 |                                                    |
+[16K, 32K)             3 |                                                    |
+[32K, 64K)             1 |                                                    |
+
+@dist_ns[aod_hook_in]:
+[256, 512)        116837 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[512, 1K)           2828 |@                                                   |
+[1K, 2K)             207 |                                                    |
+[2K, 4K)              55 |                                                    |
+[4K, 8K)              89 |                                                    |
+[8K, 16K)              8 |                                                    |
+[16K, 32K)             1 |                                                    |
+
+@dist_ns[aod_hook_pre]:
+[256, 512)         96994 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[512, 1K)          21383 |@@@@@@@@@@@                                         |
+[1K, 2K)            1441 |                                                    |
+[2K, 4K)              45 |                                                    |
+[4K, 8K)             146 |                                                    |
+[8K, 16K)             12 |                                                    |
+[16K, 32K)             2 |                                                    |
+[32K, 64K)             2 |                                                    |
+
+
+

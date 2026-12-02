@@ -1,0 +1,18 @@
+# setting read before: emu_kind 8
+# on the guest: connection tracking with a rule that drops invalid packets, removed again after 3 minutes whatever happens
+nf_conntrack          200704  1 nft_ct
+CT-OK 10.99.0.22: 20 MB to the guest and back, data intact
+CT-OK fe80::5054:ff:fea0:d022%aodtap3: 20 MB to the guest and back, data intact
+table inet aodtest {
+	chain in {
+		type filter hook input priority filter; policy accept;
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established counter packets 2182 bytes 42168542 accept
+	}
+
+	chain out {
+		type filter hook output priority filter; policy accept;
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established counter packets 2830 bytes 42228982 accept
+	}
+}

@@ -1,0 +1,7 @@
+# command: ipid-sample.sh test/out/official-20261202-linux/ipid setting7 aodtap3 10.99.0.22 22 23
+# setting read before the series: emu_kind 7
+ 101 test/out/official-20261202-linux/ipid/setting7-ipid-synack.csv
+ 101 test/out/official-20261202-linux/ipid/setting7-ipid-rst.csv
+ 101 test/out/official-20261202-linux/ipid/setting7-ipid-echo.csv
+ 303 total
+# setting read after the series: emu_kind 7

@@ -1,0 +1,18 @@
+PASS 1 a translated connection passes data after a reset with a wrong number, with the table full
+PASS 1 a connection opened under setting 8 goes on after the setting is switched to 0
+PASS 1 16,000 connections closed with FINs, none failed
+PASS 1 with the table full and no entry older than 60 s, a new connection keeps the kernel's number (not the 3 microsecond clock)
+PASS 1 66 s later new connections get imitated numbers again
+PASS 2 100 connections from one source port closed with FINs, v4: 100 numbers, every step at 333,333 per second within 1 %
+PASS 2 100 connections from one source port closed with FINs, v6: 100 numbers, every step at 333,333 per second within 1 %
+PASS 3 6,000 quick connections over IPv4 and 6,000 over IPv6, none failed
+PASS 3 SSH works afterwards over both
+PASS 4 200 MB to the guest and back under setting 8, IPv4 and IPv6, without and with 1 % loss: data intact in all four
+PASS 5 with connection tracking and a drop rule for invalid packets in the guest, 20 MB to the guest and back over IPv4 and IPv6
+PASS 5 connection tracking called no packet invalid
+PASS 6 namespace c1 set to 8: its numbers grow at 333,333 per second
+PASS 6 the host, left at 0 meanwhile, keeps the kernel's numbers
+PASS 6 echo reply TTL 128 from c1 and 64 from the host
+PASS 7 unloaded and loaded three times with a translated connection open and c1 set to 8; a namespace made, set and removed; SSH works afterwards
+PASS 7 unloading put tcp_timestamps and tcp_ecn of c1 back
+PASS the guest's kernel log has no new error message (8 before, 8 after)

@@ -1,0 +1,10 @@
+== date
+Tue Dec  1 11:00:59 AM UTC 2026
+Nmap version 7.98 ( https://nmap.org )
+== guest
+7.0.0-44-generic
+aod_linux              32768  0
+loaded srcversion 1982FD7F61DC9E5C7A3FDED, file srcversion 1982FD7F61DC9E5C7A3FDED
+== scans per setting: 200; settings: 6 8; setting before the series: 0
+net.ipv4.tcp_emu_kind = 0
+finished

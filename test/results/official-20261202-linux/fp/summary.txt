@@ -1,0 +1,66 @@
+=== setting 0
+Nmap IPv4 (1 scans):
+      1 Aggressive OS guesses: Linux 4.15 - 5.19 (97%), Google Chromecast with Google TV (Android 10, Linux 4.9) (93%)
+      1 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.22 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,8:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,8:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.22 os=???|raw_sig=4:64+0:0:1460:mss*45,8:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,8:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.22                 JA4TS 65160_2-4-8-1-3_1460_8               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4TS 64260_2-4-8-1-3_1440_8               ttl=64
+IPv4 10.99.0.22                 JA4T  64240_2-4-8-1-3_1460_8               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4T  64800_2-4-8-1-3_1440_8               ttl=64
+=== setting 6
+Nmap IPv4 (1 scans):
+      1 OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.22 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,7:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.22 os=???|raw_sig=4:64+0:0:1460:mss*45,7:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.22                 JA4TS 65160_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4TS 64260_2-4-8-1-3_1440_7               ttl=64
+IPv4 10.99.0.22                 JA4T  64240_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4T  64800_2-4-8-1-3_1440_7               ttl=64
+=== setting 7
+Nmap IPv4 (1 scans):
+      1 Aggressive OS guesses: Linux 5.4 - 5.10 (97%), OpenWrt 21.02 (Linux 5.4) (97%), MikroTik RouterOS 7.2 - 7.5 (L
+      1 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.22 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,7:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.22 os=???|raw_sig=4:64+0:0:1460:mss*45,7:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.22                 JA4TS 65160_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4TS 64260_2-4-8-1-3_1440_7               ttl=64
+IPv4 10.99.0.22                 JA4T  64240_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4T  64800_2-4-8-1-3_1440_7               ttl=64
+=== setting 8
+Nmap IPv4 (1 scans):
+      1 OS details: Microsoft Windows 10 1703 or Windows 11 21H2
+Nmap IPv6 (1 scans):
+      1 OS details: Microsoft Windows Vista, Windows 7 SP1, Windows Server 2008 R2 or Windows 8.1
+p0f, SYN of the guest:
+      3 10.99.0.22 os=Windows NT kernel|raw_sig=4:128+0:0:1460:mss*44,8:mss,nop,ws,nop,nop,sok:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:128+0:0:1440:mss*45,8:mss,nop,ws,nop,nop,sok:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.22 os=???|raw_sig=4:128+0:0:1460:65535,8:mss,nop,ws,sok,ts:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:128+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.22                 JA4TS 65535_2-1-3-4-8_1460_8               ttl=128
+IPv6 fe80::5054:ff:fea0:d022    JA4TS 65535_2-1-3-4-8_1440_8               ttl=128
+IPv4 10.99.0.22                 JA4T  64240_2-1-3-1-1-4_1460_8             ttl=128
+IPv6 fe80::5054:ff:fea0:d022    JA4T  64800_2-1-3-1-1-4_1440_8             ttl=128

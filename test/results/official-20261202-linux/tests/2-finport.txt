@@ -1,0 +1,8 @@
+# command: linux-parity-client.py fin 10.99.0.22 9099 100 40001 0.1   (capture: tcpdump -ni aodtap3 tcp and port 9099)
+# setting read before the series: emu_kind 8
+{"test": "fin", "target": "10.99.0.22", "port": 9099, "source_port": 40001, "opened": 100, "failed": 0, "no_fin_from_guest": 0, "seconds": 10.05}
+tests/2-finport-v4.csv: 100 samples; step min/median/max 33476/33509/33562; per second min/median/max 333250/333327/333403; whole series 333328 per second; prober ports: 1
+# command: linux-parity-client.py fin fe80::5054:ff:fea0:d022%aodtap3 9099 100 40001 0.1   (capture: tcpdump -ni aodtap3 tcp and port 9099)
+# setting read before the series: emu_kind 8
+{"test": "fin", "target": "fe80::5054:ff:fea0:d022%aodtap3", "port": 9099, "source_port": 40001, "opened": 100, "failed": 0, "no_fin_from_guest": 0, "seconds": 10.05}
+tests/2-finport-v6.csv: 100 samples; step min/median/max 33493/33513/33598; per second min/median/max 333280/333330/333370; whole series 333329 per second; prober ports: 1

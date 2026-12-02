@@ -1,0 +1,42 @@
+# guest: bpftrace -q /tmp/aod-hook/hooktime-linux.bt   prober: 40000 connections to port 9 over IPv4
+# setting read before the run: emu_kind 6
+calls
+@calls[aod_hook_out]: 40020
+@calls[aod_hook_in]: 120026
+@calls[aod_hook_pre]: 120026
+mean_ns
+@mean_ns[aod_hook_in]: 340
+@mean_ns[aod_hook_pre]: 525
+@mean_ns[aod_hook_out]: 720
+distribution_ns
+@dist_ns[aod_hook_out]:
+[512, 1K)          39189 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[1K, 2K)             645 |                                                    |
+[2K, 4K)             101 |                                                    |
+[4K, 8K)              68 |                                                    |
+[8K, 16K)             10 |                                                    |
+[16K, 32K)             4 |                                                    |
+[32K, 64K)             2 |                                                    |
+[64K, 128K)            0 |                                                    |
+[128K, 256K)           1 |                                                    |
+
+@dist_ns[aod_hook_in]:
+[256, 512)        117599 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[512, 1K)           1805 |                                                    |
+[1K, 2K)             466 |                                                    |
+[2K, 4K)              69 |                                                    |
+[4K, 8K)              75 |                                                    |
+[8K, 16K)             12 |                                                    |
+
+@dist_ns[aod_hook_pre]:
+[256, 512)         82188 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[512, 1K)          36851 |@@@@@@@@@@@@@@@@@@@@@@@                             |
+[1K, 2K)             415 |                                                    |
+[2K, 4K)             214 |                                                    |
+[4K, 8K)             247 |                                                    |
+[8K, 16K)             99 |                                                    |
+[16K, 32K)            11 |                                                    |
+[32K, 64K)             1 |                                                    |
+
+
+

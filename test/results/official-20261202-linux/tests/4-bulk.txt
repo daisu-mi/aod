@@ -1,0 +1,39 @@
+# setting read before: emu_kind 8
+file: 209715200 random bytes, sha256 ed5d40ea506eb4cc008c6fbc87d221298ded260a817544ca03b7ac3affe01e13
+# command: scp big ubuntu@[10.99.0.22]:/tmp/aod-big; scp ubuntu@[10.99.0.22]:/tmp/aod-big back   (IPv4)
+to the guest: scp exit 0
+from the guest: scp exit 0
+BULK-OK IPv4: the three checksums are equal
+packets from the guest with TTL or hop limit 64: 6245, of them longer than 1514 bytes (segmentation bursts): 6245
+packets from the guest with TTL or hop limit 128: 6015, of them longer than 1514 bytes (segmentation bursts): 0
+# command: scp big ubuntu@[fe80::5054:ff:fea0:d022%aodtap3]:/tmp/aod-big; scp ubuntu@[fe80::5054:ff:fea0:d022%aodtap3]:/tmp/aod-big back   (IPv6)
+to the guest: scp exit 0
+from the guest: scp exit 0
+BULK-OK IPv6: the three checksums are equal
+packets from the guest with TTL or hop limit 64: 6304, of them longer than 1514 bytes (segmentation bursts): 6304
+packets from the guest with TTL or hop limit 128: 5259, of them longer than 1514 bytes (segmentation bursts): 0
+# the same with 1 % of the packets the guest sends lost (tc netem on the guest's interface), so that the prober reports gaps with SACK
+qdisc netem 8001: root refcnt 2 limit 1000 loss 1% seed 11291325713394262195
+# command: scp big ubuntu@[10.99.0.22]:/tmp/aod-big; scp ubuntu@[10.99.0.22]:/tmp/aod-big back   (IPv4-loss)
+to the guest: scp exit 0
+from the guest: scp exit 0
+BULK-OK IPv4-loss: the three checksums are equal
+packets from the guest with TTL or hop limit 64: 9584, of them longer than 1514 bytes (segmentation bursts): 9584
+packets from the guest with TTL or hop limit 128: 6600, of them longer than 1514 bytes (segmentation bursts): 0
+# command: scp big ubuntu@[fe80::5054:ff:fea0:d022%aodtap3]:/tmp/aod-big; scp ubuntu@[fe80::5054:ff:fea0:d022%aodtap3]:/tmp/aod-big back   (IPv6-loss)
+to the guest: scp exit 0
+from the guest: scp exit 0
+BULK-OK IPv6-loss: the three checksums are equal
+packets from the guest with TTL or hop limit 64: 9873, of them longer than 1514 bytes (segmentation bursts): 9873
+packets from the guest with TTL or hop limit 128: 6273, of them longer than 1514 bytes (segmentation bursts): 0
+qdisc netem 8001: root refcnt 2 limit 1000 loss 1% seed 11291325713394262195
+ Sent 443349416 bytes 303164 pkt (dropped 327, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+#kernel
+TcpRetransSegs                  2888               0.0
+TcpExtTCPSackRecovery           253                0.0
+TcpExtTCPLostRetransmit         26                 0.0
+TcpExtTCPSackRecoveryFail       1                  0.0
+TcpExtTCPSACKDiscard            0                  0.0
+TcpExtTCPDSACKIgnoredNoUndo     1                  0.0
+TcpExtTCPSackShiftFallback      272                0.0

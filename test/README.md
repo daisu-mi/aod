@@ -23,6 +23,33 @@ the arXiv report, come from it.
 In this copy the name of the probing host is replaced by `prober` and the
 path of the working directory is removed; nothing else was changed.
 
+## `results/official-20261202-linux/`
+
+One run of `scripts/run-all-linux.sh` by the author on 1 December 2026, with
+the Linux module of this repository (`linux/aod_linux.c`, `linux/aod.h`). The directories are
+those of the FreeBSD run above (`fp/`, `iss/`, `ipid/`, `figures/`, `tries/`,
+`overhead/`, `hooktime/`, `compare.txt`, `run-all.log`); the records of the
+real hosts are those of `official-20261201b/` and are not repeated. Two
+directories are added:
+
+| Directory | Contents |
+|---|---|
+| `netns/` | A network namespace scanned with Nmap unset and set to 8, and the machine itself meanwhile, over IPv4 and IPv6 (`scripts/rescan-netns-linux.sh`) |
+| `tests/` | The checks of `scripts/linux-parity-tests.sh` |
+
+## `results/official-20261202-jails/`, `results/official-20261202-lxc/`
+
+Nmap scans of two FreeBSD jails, each with its own network stack and its own
+setting (`scripts/rescan-jails.sh`), and of an LXC container on the Linux
+machine (`scripts/rescan-lxc-linux.sh`), first unset and then set, over IPv4
+and IPv6. Beside each output are the command line and a reading of the
+settings taken just before the scan.
+
+In these three copies the name of the probing host is replaced by `prober`,
+the path of the working directory is removed, and the checksums of files on
+the machines that the scripts noted at the time are left out. The records of
+the measurements are unchanged.
+
 ## `results/earlier/`
 
 Output of earlier builds of the modules, kept as it was recorded

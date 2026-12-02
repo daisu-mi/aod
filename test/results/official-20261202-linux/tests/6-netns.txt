@@ -1,0 +1,16 @@
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+mv1@if3          UP             10.99.0.26/30 fe80::c07e:96ff:fee9:52d3/64 
+# settings read before the series: host 0, c1 8
+# command: iss-sample.sh tests/6-netns c1-set8 aodtap3 10.99.0.26 22 30; iss-sample.sh tests/6-netns host-set0 aodtap3 10.99.0.22 22 30
+  31 tests/6-netns/c1-set8-ports.csv
+  31 tests/6-netns/c1-set8-fixed.csv
+  62 total
+  31 tests/6-netns/host-set0-ports.csv
+  31 tests/6-netns/host-set0-fixed.csv
+  62 total
+# settings read after the series: host 0, c1 8
+tests/6-netns/c1-set8-fixed.csv: 30 samples; step min/median/max 44912/48939/51326; per second min/median/max 333290/333331/333373; whole series 333329 per second; prober ports: 1
+tests/6-netns/host-set0-fixed.csv: 30 samples; step min/median/max 2110964/2188294/2326685; per second min/median/max 15622940/15624800/15627652; whole series 15624803 per second; prober ports: 1
+# TTL of one echo reply of each:
+64 bytes from 10.99.0.26: icmp_seq=1 ttl=128 time=0.388 ms
+64 bytes from 10.99.0.22: icmp_seq=1 ttl=64 time=0.148 ms

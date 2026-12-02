@@ -1,0 +1,20 @@
+# settings: emu_kind 8; c1 8
+# a translated SSH connection is opened and left open:
+kex_exchange_identification: read: Connection reset by peer
+# c1 before unloading: tcp_timestamps 2, tcp_ecn 0
+# command (guest): rmmod aod_linux; insmod aod_linux.ko, three times, then ip netns add/del
+unloaded 1
+net.ipv4.tcp_timestamps = 1 net.ipv4.tcp_ecn = 2 
+loaded 1
+unloaded 2
+net.ipv4.tcp_timestamps = 1 net.ipv4.tcp_ecn = 2 
+loaded 2
+unloaded 3
+net.ipv4.tcp_timestamps = 1 net.ipv4.tcp_ecn = 2 
+loaded 3
+net.ipv4.tcp_emu_kind = 8
+namespace made, set and removed
+aod_linux              32768  0
+net.ipv4.tcp_emu_kind = 0
+# after loading again, a new connection under setting 8:
+ssh works after reload

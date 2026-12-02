@@ -1,0 +1,9 @@
+mean time per hook call in nanoseconds (calls), bpftrace kprobe to kretprobe; connections per second of the prober meanwhile
+setting 0 IPv4: aod_hook_in 317 (120025) aod_hook_pre 550 (120025) aod_hook_out 529 (40019); 10858.2 connections per second
+setting 0 IPv6: aod_hook_in 1167 (26) aod_hook_out 5131 (19) aod_hook_pre 2454 (26) aod_hook_post6 339 (40001) aod_hook_pre6 511 (120001) aod_hook_in6 323 (120001) aod_hook_out6 518 (40001); 8048.6 connections per second
+setting 6 IPv4: aod_hook_in 340 (120026) aod_hook_out 720 (40020) aod_hook_pre 525 (120026); 9423.9 connections per second
+setting 6 IPv6: aod_hook_in 1087 (27) aod_hook_out 4397 (21) aod_hook_pre 2478 (27) aod_hook_post6 365 (40000) aod_hook_pre6 512 (120000) aod_hook_in6 344 (120000) aod_hook_out6 726 (40000); 8953.2 connections per second
+setting 7 IPv4: aod_hook_in 351 (120025) aod_hook_out 685 (40019) aod_hook_pre 460 (120025); 10534.6 connections per second
+setting 7 IPv6: aod_hook_in 3838 (25) aod_hook_out 5189 (20) aod_hook_pre 3589 (25) aod_hook_post6 350 (40000) aod_hook_pre6 455 (120000) aod_hook_in6 355 (120000) aod_hook_out6 694 (40000); 10013.0 connections per second
+setting 8 IPv4: aod_hook_in 354 (120025) aod_hook_out 957 (40019) aod_hook_pre 624 (120025); 10305.0 connections per second
+setting 8 IPv6: aod_hook_in 3150 (27) aod_hook_out 5366 (21) aod_hook_pre 3725 (27) aod_hook_post6 365 (40000) aod_hook_pre6 732 (120000) aod_hook_in6 352 (120000) aod_hook_out6 1100 (40000); 9065.4 connections per second

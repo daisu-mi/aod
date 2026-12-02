@@ -1,0 +1,6 @@
+# command: iss-sample.sh test/out/official-20261202-linux/iss setting8 aodtap3 10.99.0.22 22
+# setting read before the series: emu_kind 8
+ 101 test/out/official-20261202-linux/iss/setting8-ports.csv
+ 101 test/out/official-20261202-linux/iss/setting8-fixed.csv
+ 202 total
+# setting read after the series: emu_kind 8

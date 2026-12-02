@@ -1,0 +1,102 @@
+# command: nmap -6 -O -d -n -Pn -p 22,23 --osscan-guess fe80::5054:ff:fea0:d022%aodtap3
+# setting read before the scan: emu_kind 8
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times may be slower.
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-12-01 19:58 +0900
+--------------- Timing report ---------------
+  hostgroups: min 1, max 100000
+  rtt-timeouts: init 1000, min 100, max 10000
+  max-scan-delay: TCP 1000, UDP 1000, SCTP 1000
+  parallelism: min 0, max 0
+  max-retries: 10, host-timeout: 0
+  min-rate: 0, max-rate: 0
+---------------------------------------------
+Initiating ND Ping Scan at 19:58
+Scanning fe80::5054:ff:fea0:d022 [1 port]
+Packet capture filter (device aodtap3): icmp6 and ip6[6:1] = 58 and ip6[40:1] = 136
+Completed ND Ping Scan at 19:58, 0.05s elapsed (1 total hosts)
+Overall sending rates: 20.18 packets / s, 1453.17 bytes / s.
+Initiating SYN Stealth Scan at 19:58
+Scanning fe80::5054:ff:fea0:d022 [2 ports]
+Packet capture filter (device aodtap3): dst host fe80::3821:14ff:fe3e:4721 and (icmp or icmp6 or ((tcp or udp or sctp) and (src host fe80::5054:ff:fea0:d022)))
+Discovered open port 22/tcp on fe80::5054:ff:fea0:d022
+Completed SYN Stealth Scan at 19:58, 0.01s elapsed (2 total ports)
+Overall sending rates: 291.50 packets / s, 18656.17 bytes / s.
+Starting IPv6 OS Scan...
+[FPEngine] Interface=aodtap3 BPF:dst host fe80::3821:14ff:fe3e:4721 and (src host fe80::5054:ff:fea0:d022)
+IPv6 OS Scan completed.
+Nmap scan report for fe80::5054:ff:fea0:d022
+Host is up, received nd-response (0.00028s latency).
+Scanned at 2026-12-01 19:58:23 JST for 0s
+
+PORT   STATE  SERVICE REASON
+22/tcp open   ssh     syn-ack ttl 128
+23/tcp closed telnet  reset ttl 128
+MAC Address: 52:54:00:A0:D0:22 (QEMU virtual NIC)
+Device type: general purpose
+Running: Microsoft Windows Vista|7|2008|8.1
+OS CPE: cpe:/o:microsoft:windows_vista cpe:/o:microsoft:windows_7::sp1 cpe:/o:microsoft:windows_server_2008:r2 cpe:/o:microsoft:windows_8.1
+OS details: Microsoft Windows Vista, Windows 7 SP1, Windows Server 2008 R2 or Windows 8.1
+Add IP 0.0.0.0/8 to addrset (trie).
+Add IP 10.0.0.0/8 to addrset (trie).
+Add IP 100.64.0.0/10 to addrset (trie).
+Add IP 127.0.0.0/8 to addrset (trie).
+Add IP 169.254.0.0/16 to addrset (trie).
+Add IP 172.16.0.0/12 to addrset (trie).
+Add IP 192.0.0.0/24 to addrset (trie).
+Add IP 192.0.2.0/24 to addrset (trie).
+Add IP 192.168.0.0/16 to addrset (trie).
+Add IP 198.18.0.0/15 to addrset (trie).
+Add IP 198.51.100.0/24 to addrset (trie).
+Add IP 203.0.113.0/24 to addrset (trie).
+Add IP 240.0.0.0/4 to addrset (trie).
+Add IP 255.255.255.255/-1 to addrset (trie).
+Add IP ::1/-1 to addrset (trie).
+Add IP ::/-1 to addrset (trie).
+Add IP ::ffff:0.0.0.0/96 to addrset (trie).
+Add IP 64:ff9b:1::/48 to addrset (trie).
+Add IP 100::/64 to addrset (trie).
+Add IP 100::/64 to addrset (trie).
+Add IP 2001::/23 to addrset (trie).
+Add IP 2001:db8::/32 to addrset (trie).
+Add IP 2002::/16 to addrset (trie).
+Add IP 3fff::/20 to addrset (trie).
+Add IP 5f00::/16 to addrset (trie).
+Add IP fc00::/7 to addrset (trie).
+Add IP fe80::/10 to addrset (trie).
+TCP/IP fingerprint:
+OS:SCAN(V=7.98%E=6%D=12/1%OT=22%CT=23%CU=30123%PV=Y%DS=1%DC=D%G=Y%M=525400
+OS:%TM=6B0EA850%P=x86_64-pc-linux-gnu)S1(P=60056a7f00280680XX{32}0016ea004
+OS:c44eb221fbb8ee9a012ffffafc70000020405a0010303080402080a0004a84bff{4}%ST
+OS:=0.032477%RT=0.032599)S2(P=600a855900280680XX{32}0016ea01490981e51fbb8e
+OS:eaa012ffffafc70000020405a0010303080402080a0004a8afff{4}%ST=0.132479%RT=
+OS:0.132605)S3(P=6002061600280680XX{32}0016ea02b98341b01fbb8eeba012ffffafc
+OS:70000020405a0010303080101080a0004a913ff{4}%ST=0.232476%RT=0.2326)S4(P=6
+OS:003397300280680XX{32}0016ea03b7a05a6e1fbb8eeca012ffffafc70000020405a001
+OS:0303080402080a0004a977ff{4}%ST=0.332487%RT=0.33262)S5(P=60059ced0028068
+OS:0XX{32}0016ea0467bf2d311fbb8eeda012ffffafc70000020405a0010303080402080a
+OS:0004a9dbff{4}%ST=0.432481%RT=0.432606)S6(P=6002943700240680XX{32}0016ea
+OS:053d9ce0971fbb8eee9012fed0afc30000020405a00402080a0004aa3fff{4}%ST=0.53
+OS:248%RT=0.532612)IE1(P=6000{4}803a80XX{32}810022deabcd00{122}%ST=0.55672
+OS:1%RT=0.556917)IE2(P=6000{4}583a80XX{32}0401243e00{3}286001234500280034X
+OS:X{32}3c00010400{4}2b00010400{12}3a00010400{4}80002455abcd0001%ST=0.6060
+OS:41%RT=0.606172)NS(P=6000{4}203affXX{32}8800245b6000{3}XX{16}0201525400a
+OS:0d022%ST=0.655299%RT=0.655468)U1(P=6000{3}01643a80XX{32}0104b95f00{4}60
+OS:0123450134112fXX{32}e9a575ab0134853243{300}%ST=0.704586%RT=0.704753)TEC
+OS:N(P=600795ab00200680XX{32}0016ea0602816fcd1fbb8eef8012ffffafbf000002040
+OS:5a00103030801010402%ST=0.75387%RT=0.754048)T2(P=6000{4}140680XX{32}0016
+OS:ea0700{4}1fbb8eef50140000afb30000%ST=0.803159%RT=0.803333)T3(P=6000{4}1
+OS:40680XX{32}0016ea0800{4}1fbb8ef250140000afb30000%ST=0.852443%RT=0.85260
+OS:2)T4(P=6000{4}140680XX{32}0016ea09112486c4112486c450040000afb30000%ST=0
+OS:.901707%RT=0.901889)T5(P=6000{4}140680XX{32}0017ea0a00{4}1fbb8ef3501400
+OS:00afb30000%ST=0.952007%RT=0.952187)T6(P=6000{4}140680XX{32}0017ea0b91af
+OS:397191af397150040000afb30000%ST=1.0013%RT=1.00146)T7(P=6000{4}140680XX{
+OS:32}0017ea0c00{4}1fbb8ef550140000afb30000%ST=1.05058%RT=1.05075)EXTRA(FL
+OS:=12345)
+
+Network Distance: 1 hop
+Final times for host: srtt: 279 rttvar: 2823  to: 100000
+
+Read from /usr/bin/../share/nmap: nmap-mac-prefixes nmap-protocols nmap-services.
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 1.27 seconds
+           Raw packets sent: 20 (1.892KB) | Rcvd: 3 (196B)

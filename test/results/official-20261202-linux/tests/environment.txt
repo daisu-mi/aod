@@ -1,0 +1,29 @@
+== date
+Tue Dec  1 11:41:55 AM UTC 2026
+== guest
+7.0.0-44-generic
+aod_linux              32768  0
+loaded srcversion 1982FD7F61DC9E5C7A3FDED, file srcversion 1982FD7F61DC9E5C7A3FDED
+== setting before the tests: emu_kind 0
+net.ipv4.tcp_emu_kind = 0
+== kernel messages of the guest that name an error or the module: 8 before the tests, 8 after
+[ 2935.574487] audit: type=1400 audit(1796125333.395:374): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=38731 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 2935.574882] audit: type=1400 audit(1796125333.395:375): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=38731 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 2998.867678] audit: type=1400 audit(1796125396.694:376): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=38954 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 2998.867742] audit: type=1400 audit(1796125396.694:377): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=38954 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 2998.868571] audit: type=1400 audit(1796125396.695:378): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=38954 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 2998.868588] audit: type=1400 audit(1796125396.695:379): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=38954 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 2998.869231] audit: type=1400 audit(1796125396.696:380): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=38954 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 2998.869254] audit: type=1400 audit(1796125396.696:381): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=38954 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3044.185000] netem: version 1.3
+[ 3059.266767] audit: type=1400 audit(1796125457.098:382): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=40186 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3059.266806] audit: type=1400 audit(1796125457.098:383): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=40186 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3059.267626] audit: type=1400 audit(1796125457.099:384): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=40186 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3059.267659] audit: type=1400 audit(1796125457.099:385): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=40186 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3059.268259] audit: type=1400 audit(1796125457.100:386): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=40186 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3059.268288] audit: type=1400 audit(1796125457.100:387): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=40186 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+== serial console, last lines
+P+q6E616D65
+Ubuntu 26.04.1 LTS aod-linux-v6 ttyS0
+aod-linux-v6 login: 
+finished

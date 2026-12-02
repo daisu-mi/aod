@@ -1,0 +1,20 @@
+# setting read at the start: emu_kind 8
+# command: linux-parity-client.py hold 10.99.0.22 22 41000 fifo
+# command: nping --tcp --flags rst -g 41000 -p 22 --seq 305419896 -c 1 10.99.0.22   (a reset from the prober's address and port with a number the guest did not acknowledge)
+SENT (0.0214s) TCP 10.99.0.21:41000 > 10.99.0.22:22 R ttl=64 id=50327 iplen=40  seq=305419896 win=1480 
+Raw packets sent: 1 (54B) | Rcvd: 0 (0B) | Lost: 1 (100.00%)
+# command: linux-parity-client.py fill 10.99.0.22 9099 16000 12000   (16,000 connections from 16,000 source ports, more than the table holds, each closed with FINs)
+{"test": "fill", "target": "10.99.0.22", "port": 9099, "source_ports": "12000-27999", "opened": 16000, "failed": 0, "no_fin_from_guest": 0, "seconds": 2.9}
+# command: linux-parity-client.py fin 10.99.0.22 9099 20 40002 0.1   (capture: tcpdump -ni aodtap3 tcp and port 9099)
+# setting read before the series: emu_kind 8
+{"test": "fin", "target": "10.99.0.22", "port": 9099, "source_port": 40002, "opened": 20, "failed": 0, "no_fin_from_guest": 0, "seconds": 2.01}
+tests/1-full.csv: 20 samples; step min/median/max 1569589/1570461/1571240; per second min/median/max 15619615/15624433/15629235; whole series 15624740 per second; prober ports: 1
+# setting now: emu_kind 0
+{"step": "connected", "local": ["10.99.0.21", 41000], "banner": "SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8"}
+{"step": "after the reset and the fill", "sent": true, "received_bytes": 1040}
+{"step": "after the setting was switched to 0", "sent": true, "received_bytes": 16}
+# 66 s after the fill
+# command: linux-parity-client.py fin 10.99.0.22 9099 20 40003 0.1   (capture: tcpdump -ni aodtap3 tcp and port 9099)
+# setting read before the series: emu_kind 8
+{"test": "fin", "target": "10.99.0.22", "port": 9099, "source_port": 40003, "opened": 20, "failed": 0, "no_fin_from_guest": 0, "seconds": 2.01}
+tests/1-after66.csv: 20 samples; step min/median/max 33481/33509/33769; per second min/median/max 333254/333333/333455; whole series 333332 per second; prober ports: 1

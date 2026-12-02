@@ -1,0 +1,8 @@
+# setting read before: emu_kind 8
+# command: linux-parity-client.py quick 10.99.0.22 9099 6000
+{"test": "quick", "target": "10.99.0.22", "port": 9099, "opened": 6000, "failed": 0, "seconds": 0.56, "per_second": 10804.0}
+# command: linux-parity-client.py quick fe80::5054:ff:fea0:d022%aodtap3 9099 6000
+{"test": "quick", "target": "fe80::5054:ff:fea0:d022%aodtap3", "port": 9099, "opened": 6000, "failed": 0, "seconds": 0.45, "per_second": 13342.7}
+# afterwards, a connection to the SSH server of the guest:
+ssh over IPv4 works
+ssh over IPv6 works

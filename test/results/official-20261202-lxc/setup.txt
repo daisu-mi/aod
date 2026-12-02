@@ -1,0 +1,18 @@
+services before: lxcfs inactive, lxc-net inactive; hp STOPPED
+pid of the init of hp: 43028
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if7         UP             10.0.3.40/24 metric 100 fc42:5009:ba4b:5ab0:646d:57ff:fe4b:f84/64 fe80::f07c:a2ff:feb5:5d0e/64 
+mv2@if3          UP             10.99.0.34/30 fe80::f0be:e6ff:fef7:1e34/64 
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*   
+LISTEN 0      4096            [::]:22           [::]:*   
+hp fe80::f0be:e6ff:fef7:1e34 host fe80::5054:ff:fea0:d022
+net.ipv4.tcp_emu_kind = 0
+net.ipv4.tcp_emu_kind = 0
+net.ipv4.tcp_emu_kind = 8
+net.ipv4.tcp_emu_kind = 0
+net.ipv4.tcp_emu_kind = 0
+services after: lxcfs failed, lxc-net inactive; hp STOPPED; nf_conntrack lines of lsmod: 3
+finished

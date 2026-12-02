@@ -1,0 +1,1 @@
+rtt min/avg/max/mdev = 0.050/0.079/0.362/0.012 ms

@@ -1,0 +1,266 @@
+=== 2026-12-01 19:56:28 0 environment, build and load
+=== 2026-12-01 19:56:36 1 Linux guest, settings 0 6 7 8
+=== setting 0
+Nmap IPv4 (1 scans):
+      1 Aggressive OS guesses: Linux 4.15 - 5.19 (97%), Google Chromecast with Google TV (Android 10, Linux 4.9) (93%)
+      1 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.22 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,8:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,8:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.22 os=???|raw_sig=4:64+0:0:1460:mss*45,8:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,8:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.22                 JA4TS 65160_2-4-8-1-3_1460_8               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4TS 64260_2-4-8-1-3_1440_8               ttl=64
+IPv4 10.99.0.22                 JA4T  64240_2-4-8-1-3_1460_8               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4T  64800_2-4-8-1-3_1440_8               ttl=64
+=== setting 6
+Nmap IPv4 (1 scans):
+      1 OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.22 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,7:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.22 os=???|raw_sig=4:64+0:0:1460:mss*45,7:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.22                 JA4TS 65160_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4TS 64260_2-4-8-1-3_1440_7               ttl=64
+IPv4 10.99.0.22                 JA4T  64240_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4T  64800_2-4-8-1-3_1440_7               ttl=64
+=== setting 7
+Nmap IPv4 (1 scans):
+      1 Aggressive OS guesses: Linux 5.4 - 5.10 (97%), OpenWrt 21.02 (Linux 5.4) (97%), MikroTik RouterOS 7.2 - 7.5 (L
+      1 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+Nmap IPv6 (1 scans):
+      1 OS details: Linux 4.19
+p0f, SYN of the guest:
+      3 10.99.0.22 os=Linux 2.2.x-3.x|raw_sig=4:64+0:0:1460:mss*44,7:mss,sok,ts,nop,ws:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.22 os=???|raw_sig=4:64+0:0:1460:mss*45,7:mss,sok,ts,nop,ws:df:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:64+0:0:1440:mss*45,7:mss,sok,ts,nop,ws:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.22                 JA4TS 65160_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4TS 64260_2-4-8-1-3_1440_7               ttl=64
+IPv4 10.99.0.22                 JA4T  64240_2-4-8-1-3_1460_7               ttl=64
+IPv6 fe80::5054:ff:fea0:d022    JA4T  64800_2-4-8-1-3_1440_7               ttl=64
+=== setting 8
+Nmap IPv4 (1 scans):
+      1 OS details: Microsoft Windows 10 1703 or Windows 11 21H2
+Nmap IPv6 (1 scans):
+      1 OS details: Microsoft Windows Vista, Windows 7 SP1, Windows Server 2008 R2 or Windows 8.1
+p0f, SYN of the guest:
+      3 10.99.0.22 os=Windows NT kernel|raw_sig=4:128+0:0:1460:mss*44,8:mss,nop,ws,nop,nop,sok:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:128+0:0:1440:mss*45,8:mss,nop,ws,nop,nop,sok:flow:0
+p0f, SYN/ACK of the guest:
+      3 10.99.0.22 os=???|raw_sig=4:128+0:0:1460:65535,8:mss,nop,ws,sok,ts:df,id+:0
+      3 fe80:0:0:0:5054:ff:fea0:d022 os=???|raw_sig=6:128+0:0:1440:65535,8:mss,nop,ws,sok,ts:flow:0
+JA4T strings (guest):
+IPv4 10.99.0.22                 JA4TS 65535_2-1-3-4-8_1460_8               ttl=128
+IPv6 fe80::5054:ff:fea0:d022    JA4TS 65535_2-1-3-4-8_1440_8               ttl=128
+IPv4 10.99.0.22                 JA4T  64240_2-1-3-1-1-4_1460_8             ttl=128
+IPv6 fe80::5054:ff:fea0:d022    JA4T  64800_2-1-3-1-1-4_1440_8             ttl=128
+=== 2026-12-01 19:58:45 2 sequence numbers and IP ID of the Linux guest under personalities 7 and 8
+# command: iss-sample.sh test/out/official-20261202-linux/iss setting7 aodtap3 10.99.0.22 22
+# setting read before the series: emu_kind 7
+ 101 test/out/official-20261202-linux/iss/setting7-ports.csv
+ 101 test/out/official-20261202-linux/iss/setting7-fixed.csv
+ 202 total
+# setting read after the series: emu_kind 7
+# command: ipid-sample.sh test/out/official-20261202-linux/ipid setting7 aodtap3 10.99.0.22 22 23
+# setting read before the series: emu_kind 7
+ 101 test/out/official-20261202-linux/ipid/setting7-ipid-synack.csv
+ 101 test/out/official-20261202-linux/ipid/setting7-ipid-rst.csv
+ 101 test/out/official-20261202-linux/ipid/setting7-ipid-echo.csv
+ 303 total
+# setting read after the series: emu_kind 7
+# command: iss-sample.sh test/out/official-20261202-linux/iss setting8 aodtap3 10.99.0.22 22
+# setting read before the series: emu_kind 8
+ 101 test/out/official-20261202-linux/iss/setting8-ports.csv
+ 101 test/out/official-20261202-linux/iss/setting8-fixed.csv
+ 202 total
+# setting read after the series: emu_kind 8
+# command: ipid-sample.sh test/out/official-20261202-linux/ipid setting8 aodtap3 10.99.0.22 22 23
+# setting read before the series: emu_kind 8
+ 101 test/out/official-20261202-linux/ipid/setting8-ipid-synack.csv
+ 101 test/out/official-20261202-linux/ipid/setting8-ipid-rst.csv
+ 101 test/out/official-20261202-linux/ipid/setting8-ipid-echo.csv
+ 303 total
+# setting read after the series: emu_kind 8
+=== 2026-12-01 20:00:55 3 figures
+test/out/official-20261202-linux/figures/iss-linux.png
+test/out/official-20261202-linux/figures/iss-windows.png
+test/out/official-20261202-linux/figures/id-linux.png
+test/out/official-20261202-linux/figures/id-windows.png
+=== 2026-12-01 20:00:58 4 first-try count
+=== setting 6: 200 outputs
+   139  OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+    40  OS details: Linux 4.15 - 5.19, OpenWrt 21.02 (Linux 5.4)
+    20  OS details: Linux 4.15 - 5.19
+     1  OS details: Linux 4.15 - 5.19, MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)
+  tries Nmap made inside one run (it measures again, up to five times, until a perfect match): 1 tries: 200 output(s)
+  SEQ, numeric fields (hex): min / median / max, n
+    SP  F0 / 104 / 109, 200
+    ISR FD / 10A / 111, 200
+    GCD 1 / 1 / 3, 200
+  SEQ, other fields:
+    TI  Z:200
+    CI  Z:200
+    II  I:137, (absent):63
+    SS  (absent):200
+    TS  A:200
+=== setting 8: 200 outputs
+   200  OS details: Microsoft Windows 10 1703 or Windows 11 21H2
+  tries Nmap made inside one run (it measures again, up to five times, until a perfect match): 1 tries: 196 output(s), 2 tries: 4 output(s)
+  SEQ, numeric fields (hex): min / median / max, n
+    SP  F5 / 104 / 109, 200
+    ISR 100 / 10B / 111, 200
+    GCD 1 / 1 / 3, 200
+  SEQ, other fields:
+    TI  I:200
+    CI  I:200
+    II  I:200
+    SS  S:199, (absent):1
+    TS  A:200
+=== 2026-12-01 20:12:28 5 namespace
+=== c1-kind0, IPv4:
+      5 Aggressive OS guesses: Linux 4.15 - 5.19 (97%), Google Chromecast with Google TV (Android 10, Linux 4.9) (93%)
+      5 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+    settings read before these scans:
+      5 # settings read before the scan: host 0, c1 0
+=== c1-kind0, IPv6:
+      5 OS details: Linux 4.19
+    settings read before these scans:
+      5 # settings read before the scan: host 0, c1 0
+=== host-kind0, IPv4:
+      1 Aggressive OS guesses: Linux 4.15 - 5.19 (97%), Android 5 - 10 (Linux 3.4 - 3.18) (93%), Linux 2.6.32 (93%), L
+      4 Aggressive OS guesses: Linux 4.15 - 5.19 (97%), Google Chromecast with Google TV (Android 10, Linux 4.9) (93%)
+      5 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+    settings read before these scans:
+      5 # settings read before the scan: host 0, c1 0
+=== host-kind0, IPv6:
+      5 OS details: Linux 4.19
+    settings read before these scans:
+      5 # settings read before the scan: host 0, c1 0
+=== c1-kind8, IPv4:
+     10 OS details: Microsoft Windows 10 1703 or Windows 11 21H2
+    settings read before these scans:
+     10 # settings read before the scan: host 0, c1 8
+=== c1-kind8, IPv6:
+      5 OS details: Microsoft Windows Vista, Windows 7 SP1, Windows Server 2008 R2 or Windows 8.1
+    settings read before these scans:
+      5 # settings read before the scan: host 0, c1 8
+=== host-kind0with-c1-set, IPv4:
+      1 Aggressive OS guesses: Linux 4.15 - 5.19 (97%), Android 5 - 10 (Linux 3.4 - 3.18) (93%), Linux 2.6.32 (93%), A
+      4 Aggressive OS guesses: Linux 4.15 - 5.19 (97%), Google Chromecast with Google TV (Android 10, Linux 4.9) (93%)
+      5 No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+    settings read before these scans:
+      5 # settings read before the scan: host 0, c1 8
+=== host-kind0with-c1-set, IPv6:
+      5 OS details: Linux 4.19
+    settings read before these scans:
+      5 # settings read before the scan: host 0, c1 8
+=== 2026-12-01 20:17:26 6 overhead
+round 1 condition none done
+round 1 condition 0 done
+round 1 condition 6 done
+round 1 condition 7 done
+round 1 condition 8 done
+round 2 condition none done
+round 2 condition 0 done
+round 2 condition 6 done
+round 2 condition 7 done
+round 2 condition 8 done
+round 3 condition none done
+round 3 condition 0 done
+round 3 condition 6 done
+round 3 condition 7 done
+round 3 condition 8 done
+round 4 condition none done
+round 4 condition 0 done
+round 4 condition 6 done
+round 4 condition 7 done
+round 4 condition 8 done
+round 5 condition none done
+round 5 condition 0 done
+round 5 condition 6 done
+round 5 condition 7 done
+round 5 condition 8 done
+== IPv4
+condition | to guest Gbit/s | from guest Gbit/s | connections/s | connect median us | connect 99% us | ping mean ms | rounds
+none | 22.98 (22.44-23.10) | 19.92 (16.34-21.80) | 12753 (11781-13673) | 58.9 (57.1-64.7) | 90.1 (74.7-95.1) | 0.088 (0.071-0.117) | 5
+0 | 22.90 (22.68-23.02) | 20.53 (18.87-23.10) | 11520 (10650-14925) | 62.8 (50.3-66.4) | 95.0 (67.4-101.4) | 0.068 (0.052-0.078) | 5
+6 | 22.89 (17.73-24.79) | 19.11 (13.41-20.64) | 14068 (12410-15451) | 53.3 (47.8-60.6) | 92.8 (85.9-96.0) | 0.074 (0.070-0.079) | 5
+7 | 22.83 (22.76-23.67) | 19.38 (18.36-19.95) | 13453 (11781-15948) | 55.6 (45.8-60.6) | 91.4 (88.4-102.0) | 0.071 (0.068-0.076) | 5
+8 | 22.69 (22.20-22.93) | 20.19 (17.33-21.58) | 13157 (10561-15973) | 58.4 (46.6-65.8) | 102.6 (90.0-108.1) | 0.076 (0.068-0.098) | 5
+== IPv6
+condition | to guest Gbit/s | from guest Gbit/s | connections/s | connect median us | connect 99% us | ping mean ms | rounds
+none | 22.33 (22.05-22.63) | 19.38 (16.31-21.46) | 13706 (10544-15697) | 54.2 (47.7-67.4) | 92.2 (81.9-94.2) | 0.075 (0.073-0.108) | 5
+0 | 21.97 (17.76-26.70) | 19.45 (18.34-19.51) | 14414 (11346-14932) | 52.0 (49.5-63.3) | 89.5 (79.3-104.7) | 0.075 (0.063-0.082) | 5
+6 | 22.55 (22.05-24.61) | 19.79 (17.08-21.20) | 12753 (10444-14954) | 58.3 (52.6-68.6) | 94.0 (75.9-101.7) | 0.079 (0.070-0.112) | 5
+7 | 22.01 (21.81-24.78) | 19.74 (14.85-21.35) | 11396 (10568-13560) | 64.2 (55.1-67.7) | 98.7 (88.0-114.1) | 0.085 (0.075-0.107) | 5
+8 | 22.11 (21.92-22.37) | 19.27 (18.07-19.70) | 11744 (9197-14822) | 60.2 (50.4-76.5) | 100.5 (88.7-114.2) | 0.080 (0.056-0.103) | 5
+=== 2026-12-01 20:40:07 7 hook timing
+mean time per hook call in nanoseconds (calls), bpftrace kprobe to kretprobe; connections per second of the prober meanwhile
+setting 0 IPv4: aod_hook_in 317 (120025) aod_hook_pre 550 (120025) aod_hook_out 529 (40019); 10858.2 connections per second
+setting 0 IPv6: aod_hook_in 1167 (26) aod_hook_out 5131 (19) aod_hook_pre 2454 (26) aod_hook_post6 339 (40001) aod_hook_pre6 511 (120001) aod_hook_in6 323 (120001) aod_hook_out6 518 (40001); 8048.6 connections per second
+setting 6 IPv4: aod_hook_in 340 (120026) aod_hook_out 720 (40020) aod_hook_pre 525 (120026); 9423.9 connections per second
+setting 6 IPv6: aod_hook_in 1087 (27) aod_hook_out 4397 (21) aod_hook_pre 2478 (27) aod_hook_post6 365 (40000) aod_hook_pre6 512 (120000) aod_hook_in6 344 (120000) aod_hook_out6 726 (40000); 8953.2 connections per second
+setting 7 IPv4: aod_hook_in 351 (120025) aod_hook_out 685 (40019) aod_hook_pre 460 (120025); 10534.6 connections per second
+setting 7 IPv6: aod_hook_in 3838 (25) aod_hook_out 5189 (20) aod_hook_pre 3589 (25) aod_hook_post6 350 (40000) aod_hook_pre6 455 (120000) aod_hook_in6 355 (120000) aod_hook_out6 694 (40000); 10013.0 connections per second
+setting 8 IPv4: aod_hook_in 354 (120025) aod_hook_out 957 (40019) aod_hook_pre 624 (120025); 10305.0 connections per second
+setting 8 IPv6: aod_hook_in 3150 (27) aod_hook_out 5366 (21) aod_hook_pre 3725 (27) aod_hook_post6 365 (40000) aod_hook_pre6 732 (120000) aod_hook_in6 352 (120000) aod_hook_out6 1100 (40000); 9065.4 connections per second
+=== 2026-12-01 20:41:53 comparison
+written: test/out/official-20261202-linux/compare.txt
+=== 2026-12-01 20:41:54 8 functional tests
+=== 1 reset
+PASS 1 a translated connection passes data after a reset with a wrong number, with the table full
+PASS 1 a connection opened under setting 8 goes on after the setting is switched to 0
+PASS 1 16,000 connections closed with FINs, none failed
+PASS 1 with the table full and no entry older than 60 s, a new connection keeps the kernel's number (not the 3 microsecond clock)
+PASS 1 66 s later new connections get imitated numbers again
+=== 2 finport
+PASS 2 100 connections from one source port closed with FINs, v4: 100 numbers, every step at 333,333 per second within 1 %
+PASS 2 100 connections from one source port closed with FINs, v6: 100 numbers, every step at 333,333 per second within 1 %
+=== 3 quick
+PASS 3 6,000 quick connections over IPv4 and 6,000 over IPv6, none failed
+PASS 3 SSH works afterwards over both
+=== 4 bulk
+PASS 4 200 MB to the guest and back under setting 8, IPv4 and IPv6, without and with 1 % loss: data intact in all four
+=== 5 conntrack
+PASS 5 with connection tracking and a drop rule for invalid packets in the guest, 20 MB to the guest and back over IPv4 and IPv6
+PASS 5 connection tracking called no packet invalid
+=== 6 netns
+PASS 6 namespace c1 set to 8: its numbers grow at 333,333 per second
+PASS 6 the host, left at 0 meanwhile, keeps the kernel's numbers
+PASS 6 echo reply TTL 128 from c1 and 64 from the host
+=== 7 unload
+PASS 7 unloaded and loaded three times with a translated connection open and c1 set to 8; a namespace made, set and removed; SSH works afterwards
+PASS 7 unloading put tcp_timestamps and tcp_ecn of c1 back
+PASS the guest's kernel log has no new error message (8 before, 8 after)
+
+PASS 1 a translated connection passes data after a reset with a wrong number, with the table full
+PASS 1 a connection opened under setting 8 goes on after the setting is switched to 0
+PASS 1 16,000 connections closed with FINs, none failed
+PASS 1 with the table full and no entry older than 60 s, a new connection keeps the kernel's number (not the 3 microsecond clock)
+PASS 1 66 s later new connections get imitated numbers again
+PASS 2 100 connections from one source port closed with FINs, v4: 100 numbers, every step at 333,333 per second within 1 %
+PASS 2 100 connections from one source port closed with FINs, v6: 100 numbers, every step at 333,333 per second within 1 %
+PASS 3 6,000 quick connections over IPv4 and 6,000 over IPv6, none failed
+PASS 3 SSH works afterwards over both
+PASS 4 200 MB to the guest and back under setting 8, IPv4 and IPv6, without and with 1 % loss: data intact in all four
+PASS 5 with connection tracking and a drop rule for invalid packets in the guest, 20 MB to the guest and back over IPv4 and IPv6
+PASS 5 connection tracking called no packet invalid
+PASS 6 namespace c1 set to 8: its numbers grow at 333,333 per second
+PASS 6 the host, left at 0 meanwhile, keeps the kernel's numbers
+PASS 6 echo reply TTL 128 from c1 and 64 from the host
+PASS 7 unloaded and loaded three times with a translated connection open and c1 set to 8; a namespace made, set and removed; SSH works afterwards
+PASS 7 unloading put tcp_timestamps and tcp_ecn of c1 back
+PASS the guest's kernel log has no new error message (8 before, 8 after)
+=== 2026-12-01 20:45:01 finished

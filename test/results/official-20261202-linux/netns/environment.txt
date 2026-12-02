@@ -1,0 +1,9 @@
+== date
+Tue Dec  1 11:12:32 AM UTC 2026
+== nmap
+Nmap version 7.98 ( https://nmap.org )
+== guest
+7.0.0-44-generic
+aod_linux              32768  0
+loaded srcversion 1982FD7F61DC9E5C7A3FDED, file srcversion 1982FD7F61DC9E5C7A3FDED
+== setting of the host before the series: emu_kind 0
